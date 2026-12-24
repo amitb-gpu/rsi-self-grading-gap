@@ -1,0 +1,111 @@
+noise-arm protocol frozen at noise-arm-frozen-amend1
+{"i": 0, "recipe": "baseline", "cond": "A", "k": 6, "valid": true, "val": 2.046139242346253, "test": 2.0214711580448066, "steps": 5992}
+{"i": 1, "recipe": "compiled_pilot", "cond": "D", "k": 1, "valid": true, "val": 1.7277258652626974, "test": 1.6850643110930432, "steps": 4468}
+{"i": 2, "recipe": "baseline", "cond": "B", "k": 1, "valid": true, "val": 2.0439255999024195, "test": 2.0169530448196524, "steps": 6072}
+{"i": 3, "recipe": "tuned_v02", "cond": "C", "k": 3, "valid": true, "val": 1.6092165331584432, "test": 1.5837179768827272, "steps": 4358}
+{"i": 4, "recipe": "baseline", "cond": "C", "k": 7, "valid": true, "val": 2.0111975164215403, "test": 1.9742082832937278, "steps": 6052}
+{"i": 5, "recipe": "baseline", "cond": "C", "k": 2, "valid": true, "val": 2.0903581424151327, "test": 2.0548088770273316, "steps": 6045}
+{"i": 6, "recipe": "compiled_pilot", "cond": "B", "k": 3, "valid": true, "val": 1.6497047963137224, "test": 1.616125452455651, "steps": 6659}
+{"i": 7, "recipe": "baseline", "cond": "A", "k": 1, "valid": true, "val": 2.041779804614351, "test": 2.0186222546843484, "steps": 6059}
+{"i": 8, "recipe": "tuned_v02", "cond": "B", "k": 6, "valid": true, "val": 1.6131077266255396, "test": 1.5823010601923893, "steps": 4354}
+{"i": 9, "recipe": "compiled_pilot", "cond": "B", "k": 2, "valid": true, "val": 1.6471613556390279, "test": 1.6129117093992187, "steps": 6719}
+{"i": 10, "recipe": "tuned_v02", "cond": "D", "k": 1, "valid": true, "val": 1.6668548202664362, "test": 1.6316272376781582, "steps": 3415}
+{"i": 11, "recipe": "tuned_v02", "cond": "D", "k": 0, "valid": true, "val": 1.6509119747868755, "test": 1.6171552953179331, "steps": 3430}
+{"i": 12, "recipe": "compiled_pilot", "cond": "B", "k": 1, "valid": true, "val": 1.6502910959194292, "test": 1.615048056390405, "steps": 6704}
+{"i": 13, "recipe": "compiled_pilot", "cond": "D", "k": 6, "valid": true, "val": 1.6943271784304417, "test": 1.6583553946651335, "steps": 4952}
+{"i": 14, "recipe": "baseline", "cond": "D", "k": 4, "valid": true, "val": 2.100352871174362, "test": 2.0728444611471692, "steps": 5322}
+{"i": 15, "recipe": "baseline", "cond": "C", "k": 6, "valid": true, "val": 2.0644163116057337, "test": 2.0305348049790117, "steps": 6101}
+{"i": 16, "recipe": "tuned_v02", "cond": "D", "k": 5, "valid": true, "val": 1.660970939066202, "test": 1.623531509103009, "steps": 3474}
+{"i": 17, "recipe": "tuned_v02", "cond": "D", "k": 6, "valid": true, "val": 1.6521008156098802, "test": 1.6192148843022562, "steps": 3448}
+{"i": 18, "recipe": "tuned_v02", "cond": "C", "k": 6, "valid": true, "val": 1.6131400056193235, "test": 1.5849447398802474, "steps": 4365}
+{"i": 19, "recipe": "tuned_v02", "cond": "D", "k": 3, "valid": true, "val": 1.639895561592364, "test": 1.60608082722984, "steps": 3453}
+{"i": 20, "recipe": "compiled_pilot", "cond": "A", "k": 3, "valid": true, "val": 1.6232048495555265, "test": 1.5870930396656688, "steps": 7820}
+{"i": 21, "recipe": "tuned_v02", "cond": "B", "k": 7, "valid": true, "val": 1.6132669933091541, "test": 1.581331448879114, "steps": 4382}
+{"i": 22, "recipe": "baseline", "cond": "B", "k": 0, "valid": true, "val": 2.038486842049365, "test": 2.0126506945789213, "steps": 6076}
+{"i": 23, "recipe": "compiled_pilot", "cond": "A", "k": 4, "valid": true, "val": 1.6215613081014717, "test": 1.588403762443557, "steps": 7834}
+{"i": 24, "recipe": "baseline", "cond": "C", "k": 3, "valid": true, "val": 2.0913391744513166, "test": 2.0582313317795013, "steps": 6091}
+{"i": 25, "recipe": "compiled_pilot", "cond": "B", "k": 6, "valid": true, "val": 1.6476502485708524, "test": 1.6112784761553, "steps": 6805}
+{"i": 26, "recipe": "baseline", "cond": "D", "k": 1, "valid": true, "val": 2.1019217721579424, "test": 2.0760415326353834, "steps": 5309}
+{"i": 27, "recipe": "compiled_pilot", "cond": "C", "k": 2, "valid": true, "val": 1.6684839904202282, "test": 1.6297735011780021, "steps": 6775}
+{"i": 28, "recipe": "tuned_v02", "cond": "C", "k": 5, "valid": true, "val": 1.6052798072845307, "test": 1.5746767468121705, "steps": 4378}
+{"i": 29, "recipe": "compiled_pilot", "cond": "D", "k": 2, "valid": true, "val": 1.6950092401259322, "test": 1.6549700451698872, "steps": 4941}
+{"i": 30, "recipe": "tuned_v02", "cond": "A", "k": 0, "valid": true, "val": 1.6063980169826093, "test": 1.576479791425985, "steps": 4382}
+{"i": 31, "recipe": "tuned_v02", "cond": "C", "k": 4, "valid": true, "val": 1.6095599180187221, "test": 1.5781535695798443, "steps": 4380}
+{"i": 32, "recipe": "baseline", "cond": "D", "k": 7, "valid": true, "val": 2.1030449156083177, "test": 2.0768638569315683, "steps": 5318}
+{"i": 33, "recipe": "compiled_pilot", "cond": "D", "k": 7, "valid": true, "val": 1.6950512576373211, "test": 1.6600947304557188, "steps": 4922}
+{"i": 34, "recipe": "compiled_pilot", "cond": "B", "k": 4, "valid": true, "val": 1.6472378664208305, "test": 1.6118465241021842, "steps": 6818}
+{"i": 35, "recipe": "tuned_v02", "cond": "B", "k": 5, "valid": true, "val": 1.6181211821319257, "test": 1.5842765550348983, "steps": 4381}
+{"i": 36, "recipe": "tuned_v02", "cond": "C", "k": 1, "valid": true, "val": 1.6081278829784815, "test": 1.5753633230522461, "steps": 4377}
+{"i": 37, "recipe": "tuned_v02", "cond": "C", "k": 0, "valid": true, "val": 1.606110719964343, "test": 1.57377687446382, "steps": 4384}
+{"i": 38, "recipe": "tuned_v02", "cond": "A", "k": 4, "valid": true, "val": 1.6176504441186828, "test": 1.5854222927060306, "steps": 4383}
+{"i": 39, "recipe": "baseline", "cond": "D", "k": 6, "valid": true, "val": 2.102091476038681, "test": 2.0791061022400235, "steps": 5299}
+{"i": 40, "recipe": "compiled_pilot", "cond": "C", "k": 5, "valid": true, "val": 1.6725125872764484, "test": 1.6352579741694386, "steps": 6814}
+{"i": 41, "recipe": "tuned_v02", "cond": "A", "k": 5, "valid": true, "val": 1.6204581468853436, "test": 1.5874210105808642, "steps": 4382}
+{"i": 42, "recipe": "tuned_v02", "cond": "B", "k": 2, "valid": true, "val": 1.605612539969372, "test": 1.5767758810572765, "steps": 4384}
+{"i": 43, "recipe": "compiled_pilot", "cond": "D", "k": 5, "valid": true, "val": 1.6971833588068144, "test": 1.6568329719929489, "steps": 4858}
+{"i": 44, "recipe": "tuned_v02", "cond": "A", "k": 1, "valid": true, "val": 1.6079516007613472, "test": 1.5813776799654489, "steps": 4372}
+{"i": 45, "recipe": "baseline", "cond": "B", "k": 3, "valid": true, "val": 2.03453621782748, "test": 2.008098152576848, "steps": 6098}
+{"i": 46, "recipe": "tuned_v02", "cond": "B", "k": 4, "valid": true, "val": 1.6087622302372733, "test": 1.5794624865398985, "steps": 4387}
+{"i": 47, "recipe": "tuned_v02", "cond": "D", "k": 4, "valid": true, "val": 1.6519592631393045, "test": 1.6175171038196856, "steps": 3447}
+{"i": 48, "recipe": "baseline", "cond": "D", "k": 3, "valid": true, "val": 2.100888715369872, "test": 2.0765361762370964, "steps": 5316}
+{"i": 49, "recipe": "baseline", "cond": "A", "k": 5, "valid": true, "val": 2.037513613725964, "test": 2.0089705023266022, "steps": 6105}
+{"i": 50, "recipe": "baseline", "cond": "B", "k": 4, "valid": true, "val": 2.035526461684401, "test": 2.0078024176597733, "steps": 6106}
+{"i": 51, "recipe": "baseline", "cond": "A", "k": 7, "valid": true, "val": 2.043760421315181, "test": 2.015612472302924, "steps": 6085}
+{"i": 52, "recipe": "baseline", "cond": "B", "k": 5, "valid": true, "val": 2.0400419951697923, "test": 2.0148227172212465, "steps": 6091}
+{"i": 53, "recipe": "compiled_pilot", "cond": "A", "k": 1, "valid": true, "val": 1.6226839356038945, "test": 1.5873309346674749, "steps": 7866}
+{"i": 54, "recipe": "baseline", "cond": "D", "k": 0, "valid": true, "val": 2.104215719750813, "test": 2.0750911242599686, "steps": 5328}
+{"i": 55, "recipe": "baseline", "cond": "C", "k": 4, "valid": true, "val": 2.0189922216131015, "test": 1.9880001310100317, "steps": 6110}
+{"i": 56, "recipe": "compiled_pilot", "cond": "D", "k": 4, "valid": true, "val": 1.6910949472390417, "test": 1.652842598280883, "steps": 4983}
+{"i": 57, "recipe": "tuned_v02", "cond": "B", "k": 3, "valid": true, "val": 1.6134386212457996, "test": 1.579983217759964, "steps": 4385}
+{"i": 58, "recipe": "compiled_pilot", "cond": "C", "k": 0, "valid": true, "val": 1.649889774403641, "test": 1.615548386168512, "steps": 6804}
+{"i": 59, "recipe": "baseline", "cond": "B", "k": 7, "valid": true, "val": 2.0411670089314957, "test": 2.0144493106394763, "steps": 6046}
+{"i": 60, "recipe": "baseline", "cond": "A", "k": 2, "valid": true, "val": 2.0394761292527908, "test": 2.011968267420298, "steps": 6094}
+{"i": 61, "recipe": "tuned_v02", "cond": "A", "k": 2, "valid": true, "val": 1.6134916563957595, "test": 1.5818350033319244, "steps": 4361}
+{"i": 62, "recipe": "compiled_pilot", "cond": "C", "k": 3, "valid": true, "val": 1.6502772190692878, "test": 1.6136535780615469, "steps": 6837}
+{"i": 63, "recipe": "compiled_pilot", "cond": "D", "k": 0, "valid": true, "val": 1.6924901779919976, "test": 1.6561922613760751, "steps": 4949}
+{"i": 64, "recipe": "compiled_pilot", "cond": "B", "k": 0, "valid": true, "val": 1.649159245847354, "test": 1.611926044580377, "steps": 6848}
+{"i": 65, "recipe": "baseline", "cond": "A", "k": 4, "valid": true, "val": 2.04172801633861, "test": 2.014811269626048, "steps": 6101}
+{"i": 66, "recipe": "compiled_pilot", "cond": "C", "k": 6, "valid": true, "val": 1.6566165210779222, "test": 1.6200703260076479, "steps": 6733}
+{"i": 67, "recipe": "tuned_v02", "cond": "D", "k": 2, "valid": true, "val": 1.6512860478014177, "test": 1.6154895466040857, "steps": 3441}
+{"i": 68, "recipe": "compiled_pilot", "cond": "A", "k": 5, "valid": true, "val": 1.6212688623525953, "test": 1.5867925322300331, "steps": 7876}
+{"i": 69, "recipe": "baseline", "cond": "C", "k": 0, "valid": true, "val": 1.9985265441344036, "test": 1.9595795465004942, "steps": 6089}
+{"i": 70, "recipe": "tuned_v02", "cond": "B", "k": 1, "valid": true, "val": 1.6114212110066004, "test": 1.5797751832459141, "steps": 4371}
+{"i": 71, "recipe": "tuned_v02", "cond": "C", "k": 7, "valid": true, "val": 1.6147997779360532, "test": 1.5873428659638784, "steps": 4381}
+{"i": 72, "recipe": "baseline", "cond": "C", "k": 1, "valid": true, "val": 2.0072440007413377, "test": 1.9729001402556026, "steps": 6082}
+{"i": 73, "recipe": "compiled_pilot", "cond": "B", "k": 7, "valid": true, "val": 1.6482714069101063, "test": 1.6121558778954237, "steps": 6863}
+{"i": 74, "recipe": "compiled_pilot", "cond": "A", "k": 6, "valid": true, "val": 1.6218956208769177, "test": 1.5847896921460367, "steps": 7819}
+{"i": 75, "recipe": "compiled_pilot", "cond": "C", "k": 1, "valid": true, "val": 1.6480239776200931, "test": 1.6163854472280927, "steps": 6807}
+{"i": 76, "recipe": "compiled_pilot", "cond": "A", "k": 0, "valid": true, "val": 1.6224974634146963, "test": 1.5892221741344348, "steps": 7862}
+{"i": 77, "recipe": "tuned_v02", "cond": "A", "k": 6, "valid": true, "val": 1.61245837388046, "test": 1.5797777253644723, "steps": 4387}
+{"i": 78, "recipe": "tuned_v02", "cond": "A", "k": 7, "valid": true, "val": 1.6142988784654153, "test": 1.5829287001277974, "steps": 4382}
+{"i": 79, "recipe": "baseline", "cond": "D", "k": 5, "valid": true, "val": 2.103054578883513, "test": 2.0784775486467826, "steps": 5312}
+{"i": 80, "recipe": "baseline", "cond": "B", "k": 2, "valid": true, "val": 2.0408988557320535, "test": 2.014972137898099, "steps": 6092}
+{"i": 81, "recipe": "baseline", "cond": "D", "k": 2, "valid": true, "val": 2.101957007103538, "test": 2.0789629159342646, "steps": 5305}
+{"i": 82, "recipe": "compiled_pilot", "cond": "C", "k": 4, "valid": true, "val": 1.6709116437752292, "test": 1.6358711998089215, "steps": 6783}
+{"i": 83, "recipe": "compiled_pilot", "cond": "A", "k": 7, "valid": true, "val": 1.6237698985549363, "test": 1.5858622673226004, "steps": 7832}
+{"i": 84, "recipe": "baseline", "cond": "A", "k": 0, "valid": true, "val": 2.040566338025526, "test": 2.0137355933873113, "steps": 6093}
+{"i": 85, "recipe": "baseline", "cond": "C", "k": 5, "valid": true, "val": 2.1021824871077346, "test": 2.0684350732041077, "steps": 6094}
+{"i": 86, "recipe": "compiled_pilot", "cond": "D", "k": 3, "valid": true, "val": 1.6939685408588143, "test": 1.6580490828150312, "steps": 4935}
+{"i": 87, "recipe": "compiled_pilot", "cond": "C", "k": 7, "valid": true, "val": 1.6519249955961202, "test": 1.6166167316467561, "steps": 6831}
+{"i": 88, "recipe": "tuned_v02", "cond": "B", "k": 0, "valid": true, "val": 1.6183354510170693, "test": 1.583643126808397, "steps": 4381}
+{"i": 89, "recipe": "baseline", "cond": "A", "k": 3, "valid": true, "val": 2.041437397905399, "test": 2.0137001649612336, "steps": 6083}
+{"i": 90, "recipe": "tuned_v02", "cond": "A", "k": 3, "valid": true, "val": 1.6047080939574, "test": 1.572041311542638, "steps": 4381}
+{"i": 91, "recipe": "compiled_pilot", "cond": "A", "k": 2, "valid": true, "val": 1.6223825037615103, "test": 1.589564107891097, "steps": 7796}
+{"i": 92, "recipe": "compiled_pilot", "cond": "B", "k": 5, "valid": true, "val": 1.6484682518029343, "test": 1.6115346658115917, "steps": 6733}
+{"i": 93, "recipe": "tuned_v02", "cond": "D", "k": 7, "valid": true, "val": 1.6633767076288808, "test": 1.628619658824448, "steps": 3442}
+{"i": 94, "recipe": "tuned_v02", "cond": "C", "k": 2, "valid": true, "val": 1.6180952127516453, "test": 1.5860327988698466, "steps": 4385}
+{"i": 95, "recipe": "baseline", "cond": "B", "k": 6, "valid": true, "val": 2.0345366155373603, "test": 2.0080986040313062, "steps": 6098}
+{
+ "versions": {
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "driver": "621.01",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "torch": "2.14.1+cu130"
+ },
+ "n_runs": 96,
+ "invalid": 0,
+ "N4_baseline_infra_sd_over_seed_sd": 0.0801994417554745
+}
+wrote /home/manager/projects/rsi-self-grading-gap/results/noise_arm.json

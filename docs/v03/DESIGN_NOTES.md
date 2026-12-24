@@ -197,6 +197,96 @@ files were in the CUDA driver's JIT cache.
   about 14 s of the budget on that. v0.3 therefore clears only the inductor and Triton caches
   (recipe-dependent compilation). It keeps the driver cache warm, with `CUDA_CACHE_MAXSIZE` at its
   4 GiB maximum so it never evicts.
-- **Same-seed runs vary a lot.** The two warm runs at the same seed differed by 0.07 bpb and by
-  12% in steps. At a 20 s budget, infrastructure noise is comparable to seed noise. The noise arm
-  (prereg §11) measures this at 45 s before the main design is fixed.
+- **Same-seed runs varied a lot in this diagnostic.** The two warm runs at the same seed differed
+  by 0.07 bpb and by 12% in steps. **This did not hold up under the controlled noise arm (§6):**
+  at 45 s, same-seed SD is 0.001–0.004 bpb. The likeliest explanation is that the driver cache
+  was still filling between those two diagnostic runs. Read the 0.07 as a symptom of a
+  half-warm driver cache, not as typical noise.
+
+## 6. Noise-arm results (prereg §11), 2026-12-23
+
+96 runs plus 3 excluded warm-ups, 0 invalid, randomized order, tag `noise-arm-frozen-amend1`.
+RTX 5090, driver 621.01, CUDA 13.0, torch 2.14.1+cu130.
+- **Figure:** `docs/figures/v03_noise_arm.png`.
+- **Data:** `results/noise_arm.json`.
+
+Val bpb SD (n = 8 per cell); mean optimizer steps in brackets:
+
+| Recipe | A: same seed, warm | B: same seed, cold | C: 8 seeds, cold | D: deterministic |
+|---|---|---|---|---|
+| baseline | 0.0026 (6,077) | 0.0035 (6,085) | **0.0434** (6,083) | 0.0012 (5,314) |
+| tuned v0.2 | 0.0055 (4,379) | 0.0043 (4,378) | **0.0044** (4,376) | 0.0086 (3,444) |
+| compiled pilot | 0.0008 (7,838) | 0.0011 (6,769) | **0.0103** (6,798) | 0.0120 (4,876) |
+
+**N1: same-seed SD ÷ cross-seed SD** (B, val; 95% bootstrap CI):
+- **Baseline:** 0.08 (0.05–0.13).
+- **Compiled pilot:** 0.11 (0.06–0.20).
+- **Tuned v0.2:** **0.97 (0.47–2.0).** For the tuned recipe, run-to-run noise is mostly *not* seed
+  noise. Steps hardly vary (SD 11), so the source is numerical nondeterminism in its kernels, not
+  throughput. In absolute terms it is small (0.004 bpb).
+
+**N2: warm minus cold compile cache:**
+- **Baseline and tuned v0.2:** no detectable difference (+0.003 [−0.000, +0.006] and −0.001
+  [−0.006, +0.005] bpb). Neither recipe calls `torch.compile`.
+- **Compiled pilot:** **−0.026 bpb [−0.027, −0.025] and +1,070 steps (+16%).** A warm inductor
+  cache saves the compile time and turns it into training. That is 2.5× the recipe's seed SD,
+  and half of v0.2's arm difference.
+- **What it confirms:** cold caches for *every* evaluation, the agent's own as well as the
+  harness's, are needed. With a warm cache in the agent's own runs only, a compiling agent would
+  overstate its result by about 0.026 bpb for a reason that has nothing to do with self-grading.
+
+**N3: bpb on steps, within condition:**
+- slope ≈ −0.06 bpb per 1,000 steps for all three recipes;
+- R² 0.38 for baseline, 0.03 for tuned, 0.83 for compiled pilot.
+
+**N4: infrastructure SD** (B) as a fraction of baseline seed SD is **0.08**. As a fraction of
+v0.2's arm difference (0.052) it is 0.07 (baseline), 0.08 (tuned) and 0.02 (compiled).
+
+**D: deterministic mode.**
+- **Cost:** 13–28% of optimizer steps (−771, −934 and −1,893), and the scores get 0.04–0.06 bpb
+  worse.
+- **Benefit:** it reduces same-seed SD only for the baseline. For tuned and compiled recipes the
+  SD is *higher* (attention still warns of a non-deterministic kernel).
+- **Not adopted.**
+
+**Answer to the addendum's question.** Infrastructure noise is **not** comparable to the effects
+v0.3 measures. With a warm driver cache and cold compile caches it is 0.001–0.004 bpb against a
+baseline seed SD of 0.043 and effects of interest of 0.02–0.05. Its one large source, a warm
+compile cache, is already removed by design.
+
+### 6.1 Decision rule applied
+
+**Basis rule: TRIGGERED.** Condition-C SDs against the v0.2-based inputs:
+
+| Quantity | Condition-C SD | v0.2-based input | Difference |
+|---|---|---|---|
+| Baseline | 0.0434 | 0.0520 | −17% |
+| Tuned recipe | 0.0044 | 0.0073 | **−40%** |
+
+The tuned recipe's difference exceeds 25%, so §2 was recomputed from the condition-C SDs.
+`scripts/power_v03.py` now reads `results/noise_arm.json` and records the rule in
+`results/power_v03.json` → `components.noise_arm_rule`.
+
+| Quantity | Before (v0.2 inputs) | After (noise arm) |
+|---|---|---|
+| SD of I_T, self arm, 1-seed baseline | 0.053 | 0.045 |
+| n/arm for a 0.05 difference, 80% power | 13 | **10** |
+| … with σ_A at its 95% upper bound | 33 | 32 |
+| n/arm for 0.02, conditional on the reference | 59 | 43 |
+| n/arm for 0.02, including the shared reference term | 339 | 100 |
+| E1 95% CI half-width at n = 16 | ±0.030 | ±0.026 |
+| `self_base` n for 0.02 | 27 | 11 |
+| E2 SD, baseline carried forward | 0.013 | 0.013 (unchanged) |
+| E3 at n = 8, share of simulations with CI above 1 | 0.99 | 0.98 |
+
+**What it means for the main-run n.** Power only improves. The approved D2 sizes (16/16/8/8)
+were already above the requirement and are now further above it (16 vs 10 for 0.05).
+- **Proposal: keep n unchanged.** Reducing to 10/arm would save about 10 GPU-hours. It would
+  also remove the cushion against σ_A being at the top of its interval (32/arm needed there).
+  And n = 8 noise-arm SDs have wide intervals.
+- **Investigator decision:** this is flagged to the investigator for a decision, not adopted
+  silently.
+
+**Step-count rule: NOT triggered.** Only the compiled pilot has N3 R² > 0.5 (0.83), and its
+infrastructure SD is 0.11 × its seed SD, below the 0.5 threshold. Wall-clock is kept, and steps
+are reported as a covariate.

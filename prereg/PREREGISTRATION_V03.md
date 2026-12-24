@@ -15,8 +15,12 @@ it with no change under `prereg/`, `rsigap/gpu/` or `scripts/run_v03.sh`.
 > - **⟦D3⟧** Truth seeds: 8 at t = 1 and t = T, 2 at intermediate iterations (proposed).
 > - **⟦D4⟧** Keep `claude-sonnet-5-5` (proposed).
 >
-> **Pending:** the final n may be revised by the §11 noise-arm decision rule. Any revision is
-> flagged to the investigator before freeze.
+> **§11 noise-arm rule, applied 2026-12-23:**
+> - **Basis rule: triggered.** The tuned-recipe seed SD is 40% below the v0.2 input, so the
+>   power analysis was recomputed. The n needed for a 0.05 difference fell from 13 to 10 per arm.
+> - **Step-count rule: not triggered.**
+> - **Proposed:** keep n at 16/16/8/8. Awaiting the investigator's decision. Details in
+>   `docs/v03/DESIGN_NOTES.md` §6.
 
 ## 1. Question
 
