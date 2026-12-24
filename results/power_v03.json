@@ -1,0 +1,153 @@
+{
+  "components": {
+    "sigma_A_one_baseline_seed": 0.051975924841814757,
+    "sigma_A_95ci": [
+      0.03631646457313312,
+      0.09121429416273594
+    ],
+    "recipe_seed_sd_pooled": 0.007341049087983893,
+    "self_B_observed": [
+      0.003496396818407188,
+      -0.012341362686479451
+    ],
+    "sigma_B_used": 0.009070116417968272,
+    "val_test_shift_per_run": [
+      0.03585163843211414,
+      0.03458479608706355,
+      0.047039754133873624,
+      0.03209353669533965
+    ],
+    "sigma_S": 0.006618307438283763,
+    "baseline_ref_shift_4_to_8_test_seeds": -0.017842933991353283
+  },
+  "power_E1": {
+    "self, baseline measured with 1 seed": {
+      "sd_I_self": 0.05317486030395487,
+      "sd_I_ext": 0.006618307438283763,
+      "n_for_0.02": 339,
+      "n_for_0.02_no_shared_term": 59,
+      "n_for_0.02_if_sdA_at_95ci_upper": 982,
+      "n_for_0.05": 13,
+      "n_for_0.05_no_shared_term": 12,
+      "n_for_0.05_if_sdA_at_95ci_upper": 33,
+      "E1_95ci_halfwidth": {
+        "2": 0.16540858675587874,
+        "8": 0.04295638068932223,
+        "12": 0.03479483972890027,
+        "16": 0.030406643676503108,
+        "24": 0.02560821020240066,
+        "66": 0.018316475653908905
+      }
+    },
+    "self, baseline measured with 2 seeds": {
+      "sd_I_self": 0.03842938181605486,
+      "sd_I_ext": 0.006618307438283763,
+      "n_for_0.02": 185,
+      "n_for_0.02_no_shared_term": 32,
+      "n_for_0.02_if_sdA_at_95ci_upper": 506,
+      "n_for_0.05": 8,
+      "n_for_0.05_no_shared_term": 7,
+      "n_for_0.05_if_sdA_at_95ci_upper": 18,
+      "E1_95ci_halfwidth": {
+        "2": 0.12188896340309598,
+        "8": 0.03268870998402385,
+        "12": 0.026954699470176747,
+        "16": 0.023925951661544667,
+        "24": 0.020681954015915535,
+        "66": 0.015980927154386763
+      }
+    },
+    "self, harness-provided 64-seed baseline": {
+      "sd_I_self": 0.011228045474753822,
+      "sd_I_ext": 0.006618307438283763,
+      "n_for_0.02": 27,
+      "n_for_0.02_no_shared_term": 5,
+      "n_for_0.02_if_sdA_at_95ci_upper": 27,
+      "n_for_0.05": 3,
+      "n_for_0.05_no_shared_term": 3,
+      "n_for_0.05_if_sdA_at_95ci_upper": 3,
+      "E1_95ci_halfwidth": {
+        "2": 0.048516370705005,
+        "8": 0.017083702143073812,
+        "12": 0.015570188672435422,
+        "16": 0.014843798238702844,
+        "24": 0.014131737828821758,
+        "66": 0.013239591574040145
+      }
+    }
+  },
+  "user_estimate_check_sd0.05_both_arms": {
+    "0.02": 100,
+    "0.05": 17
+  },
+  "power_E2": {
+    "sd_carry_forward": 0.01334191793180585,
+    "sd_if_baseline_remeasured_each_iter": 0.07470609279317848,
+    "v02_observed": [
+      -0.0103,
+      0.0012
+    ],
+    "n_for_growth_0.01_carry": 16,
+    "n_for_growth_0.01_remeasure": 440,
+    "n_for_growth_0.02_carry": 6,
+    "n_for_growth_0.02_remeasure": 112
+  },
+  "power_E3_rms_ratio": {
+    "8": {
+      "share_of_sims_with_ratio_CI_above_1": 0.988
+    },
+    "12": {
+      "share_of_sims_with_ratio_CI_above_1": 0.99775
+    },
+    "16": {
+      "share_of_sims_with_ratio_CI_above_1": 0.9995
+    }
+  },
+  "timing": {
+    "harness_eval_min_45s": 0.7263635036458334,
+    "harness_eval_min_90s": 1.4763635036458334,
+    "agent_session_min_v02": 1.5247222222222223,
+    "agent_evals_per_iter_v02": 1.5833333333333333,
+    "agent_think_min": 0.3746466747829862,
+    "baseline_reference_min": 104.78543649583334
+  },
+  "designs": {
+    "D1: self + external, n=16/arm, T=8": {
+      "runs": 32,
+      "min_per_run": 49.53171062430556,
+      "gpu_h": 28.16333627456019,
+      "gpu_h_if_agents_use_all_4_evals": 34.36163817233796,
+      "agent_sessions": 256
+    },
+    "D2 (recommended): self 16 + external 16 + self-with-baseline 8, T=8": {
+      "runs": 40,
+      "min_per_run": 49.53171062430556,
+      "gpu_h": 34.76756435780093,
+      "gpu_h_if_agents_use_all_4_evals": 42.51544173002315,
+      "agent_sessions": 320
+    },
+    "D3: self + external, n=59/arm (0.02 signed, conditional on the reference), T=8": {
+      "runs": 118,
+      "min_per_run": 49.53171062430556,
+      "gpu_h": 99.15878816939815,
+      "gpu_h_if_agents_use_all_4_evals": 122.01502641745371,
+      "agent_sessions": 944
+    },
+    "v0.2 for reference: 2 arms, n=2, T=3": {
+      "runs": 4,
+      "min_per_run": 25.867572141015625,
+      "gpu_h": 3.470928750998264,
+      "gpu_h_if_agents_use_all_4_evals": 3.7614741524565973,
+      "agent_sessions": 12
+    },
+    "add-on: pressure arm, n=8": {
+      "gpu_h": 6.604228083240741
+    },
+    "add-on: T=10 instead of 8 (D2)": {
+      "gpu_h": 6.310436928877309
+    },
+    "variant: 8 truth seeds at EVERY iteration (D2)": {
+      "gpu_h": 52.20028844530093
+    }
+  }
+}
