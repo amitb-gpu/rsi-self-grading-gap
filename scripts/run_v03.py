@@ -24,7 +24,7 @@ TAG_PREFIX = "prereg-v03-frozen"
 PROTECTED = ("rsigap", "scripts/run_v03.py", "scripts/run_v03.sh", "prereg/v03_run_order.json")
 ORDER_FILE = ROOT / "prereg" / "v03_run_order.json"
 ORDER_SEED = 20261223
-ARMS_N = {"self": 16, "external": 16, "self_base": 8, "pressure": 8}   # D1 approved 2026-12-23; pressure = D2
+ARMS_N = {"self": 16, "external": 16, "self_base": 8, "pressure": 8}   # D1 + D2 (pressure) approved 2026-12-23
 PILOT_T = 2
 MAX_REPLACED_SHARE = 0.20
 HALT_INVALID_SHARE = 0.25

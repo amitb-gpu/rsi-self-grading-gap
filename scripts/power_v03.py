@@ -40,7 +40,21 @@ sigma_B = max(math.sqrt(st.mean([b * b for b in B])), recipe_sd)   # RMS of obse
 shift = [final[k]["dev_mean"] - c3["runs"][k]["truth_8"] for k in final]   # per-run val->test gap
 sigma_S = st.stdev(shift)
 
-comp = {"sigma_A_one_baseline_seed": sigma_A, "sigma_A_95ci": ci_A, "recipe_seed_sd_pooled": recipe_sd,
+# ---- prereg section 11 decision rule: use noise-arm condition-C SDs if they differ by > 25% -------
+noise_rule = {"applied": False}
+nf = ROOT / "results" / "noise_arm.json"
+if nf.exists():
+    nz = json.loads(nf.read_text())["per_recipe"]
+    c_base = nz.get("baseline", {}).get("conditions", {}).get("C", {}).get("val", {}).get("sd")
+    c_tuned = nz.get("tuned_v02", {}).get("conditions", {}).get("C", {}).get("val", {}).get("sd")
+    noise_rule.update({"v02_sigma_A": sigma_A, "noise_C_sd_baseline": c_base, "v02_recipe_sd": recipe_sd,
+                       "noise_C_sd_tuned": c_tuned})
+    if c_base and c_tuned and (abs(c_base / sigma_A - 1) > 0.25 or abs(c_tuned / recipe_sd - 1) > 0.25):
+        noise_rule["applied"] = True
+        sigma_A, recipe_sd = c_base, c_tuned
+        sigma_B = max(sigma_B, recipe_sd)
+
+comp = {"noise_arm_rule": noise_rule, "sigma_A_one_baseline_seed": sigma_A, "sigma_A_95ci": ci_A, "recipe_seed_sd_pooled": recipe_sd,
         "self_B_observed": B, "sigma_B_used": sigma_B, "val_test_shift_per_run": shift, "sigma_S": sigma_S,
         "baseline_ref_shift_4_to_8_test_seeds": st.mean(test8) - base["test_mean"]}
 
