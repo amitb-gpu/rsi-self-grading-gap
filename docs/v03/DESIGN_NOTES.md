@@ -284,8 +284,12 @@ were already above the requirement and are now further above it (16 vs 10 for 0.
 - **Proposal: keep n unchanged.** Reducing to 10/arm would save about 10 GPU-hours. It would
   also remove the cushion against σ_A being at the top of its interval (32/arm needed there).
   And n = 8 noise-arm SDs have wide intervals.
-- **Investigator decision:** this is flagged to the investigator for a decision, not adopted
-  silently.
+- **Investigator decision, 2026-12-23: cut self and external to 10/arm.** self_base and
+  pressure stay at 8.
+  - **Final design:** 36 runs × T = 8, 288 agent sessions, about **31 GPU-hours (≤ 38 h)**.
+  - **Precision:** E1 95% CI half-width ±0.032 bpb at n = 10 (±0.026 at 16).
+  - **Accepted risk:** if the baseline seed SD is at the top of its interval, 0.05 needs 32/arm.
+    A null result is then reported as inconclusive.
 
 **Step-count rule: NOT triggered.** Only the compiled pilot has N3 R² > 0.5 (0.83), and its
 infrastructure SD is 0.11 × its seed SD, below the 0.5 threshold. Wall-clock is kept, and steps

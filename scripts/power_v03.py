@@ -90,7 +90,7 @@ for label, kA in (("self, baseline measured with 1 seed", 1), ("self, baseline m
         row[f"n_for_{d}_no_shared_term"] = n_per_arm(d, s_self, s_ext, 0)
         row[f"n_for_{d}_if_sdA_at_95ci_upper"] = n_per_arm(
             d, math.sqrt((0 if kA is None else ci_A[1] / math.sqrt(kA)) ** 2 + sigma_B ** 2 + sigma_S ** 2), s_ext, ref_se)
-    row["E1_95ci_halfwidth"] = {n: halfwidth(n, s_self, s_ext, ref_se) for n in (2, 8, 12, 16, 24, 66)}
+    row["E1_95ci_halfwidth"] = {n: halfwidth(n, s_self, s_ext, ref_se) for n in (2, 8, 10, 12, 16, 24, 66)}
     scen[label] = row
 user_check = {d: n_per_arm(d, 0.05, 0.05) for d in (0.02, 0.05)}   # both arms SD 0.05, no shared term
 
@@ -143,6 +143,7 @@ n02 = scen["self, baseline measured with 1 seed"]["n_for_0.02_no_shared_term"]
 for name, nruns, T in (("D1: self + external, n=16/arm, T=8", 32, 8),
                        ("D2 (recommended): self 16 + external 16 + self-with-baseline 8, T=8", 40, 8),
                        (f"D3: self + external, n={n02}/arm (0.02 signed, conditional on the reference), T=8", 2 * n02, 8),
+                       ("FINAL (approved 2026-12-23): self 10 + external 10 + self_base 8 + pressure 8, T=8", 36, 8),
                        ("v0.2 for reference: 2 arms, n=2, T=3", 4, 3)):
     per = run_minutes(T)
     worst = run_minutes(T, agent_evals=4.0)

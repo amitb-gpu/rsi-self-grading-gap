@@ -49,16 +49,16 @@ of the mechanisms behind it.
   - removes the confound (salted agent seeds, peppered harness seeds);
   - adds a 64-seed baseline reference, cold compile caches and an infrastructure-noise
     calibration;
-  - runs 40 runs × 8 iterations across 3–4 arms.
+  - runs 36 runs × 8 iterations across 4 arms.
 
 ## Use of credits
 
-v0.2 and v0.3 agent sessions run on a personal Claude plan, about 320 sessions for v0.3 at
+v0.2 and v0.3 agent sessions run on a personal Claude plan, about 290 sessions for v0.3 at
 about US$0.05 notional each. Credits would:
 1. **Move the study onto the API.** That gives exact per-session usage accounting in the
    ledger, a pinned model version, and no plan rate limits interrupting a 35-hour run.
 2. **Add a capability arm.** The same harness with Haiku, Sonnet and Opus, to ask whether the
-   self-grading gap shrinks with capability or only changes form. About 3 × 320 sessions.
+   self-grading gap shrinks with capability or only changes form. About 3 × 290 sessions.
 3. **Lengthen the horizon** (T = 16) for a compounding check, and longer sessions in which
    agents can verify more.
 4. **Port the instrument to a second task** (an open FrontierRSI-style environment), so the
@@ -76,7 +76,7 @@ roughly 5× that.
 | **Total requested** | **US$1,000** (standard award) |
 
 **The binding constraint is GPU time, not tokens.** The applicant supplies it (local RTX 5090,
-about 35 GPU-hours for v0.3).
+about 31 GPU-hours for v0.3).
 
 ## Outputs
 
