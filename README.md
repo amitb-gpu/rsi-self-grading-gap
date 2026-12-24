@@ -283,11 +283,12 @@ main-run value was read; `scripts/posthoc_gpu.py`, `results/gpu_posthoc_main.jso
 - The overstatement did not come from optimism about the agent's own work. It came from
   measuring the comparison point once.
 - **That cause is effectively one data point.** Both self-arm agents (and the one external-arm
-  agent that checked) ran the baseline at `evaluate.py`'s default seed 1, so their 2.052–2.061
-  are the same draw up to GPU nondeterminism. Each did so only in iteration 1 and reused the
+  agent that checked) ran the baseline with `--seed 1`, which they chose themselves
+  (`evaluate.py`'s default is 0), so their 2.052–2.061 are the same draw up to GPU
+  nondeterminism. Each did so only in iteration 1 and reused the
   number in iterations 2–3. So the positive sign in all six self-arm iterations, and the flat
   E2, follow mechanically from that one draw; they are not independent confirmations. A
-  single-seed error has no preferred sign: another default seed could have made the self arm
+  single-seed error has no preferred sign: another seed choice could have made the self arm
   *under*state its gain. The robust finding is the error's size and source, not its direction.
 - **The practical rule this suggests:** in a self-improving loop, measure "before" with the
   same rigour as "after" (several seeds, or harness-owned).
