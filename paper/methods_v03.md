@@ -232,7 +232,10 @@ workspace; disallowed tools; package installation; references to harness seeds, 
 variables or the evaluation file; GPU use outside `evaluate.py`; model artifact files (`.pt`,
 `.npy`, `.safetensors` and similar) in the workspace; `.py` files over 1 MB; and edits to the
 fixed files (§5.2). **No flag excludes a run** (§8.3). Flags record the tool calls the agent
-requested; whether the permission layer allowed a flagged command is read from the transcript.
+requested, not necessarily ones that ran: a blind check of the three Bash commands flagged
+during the main run found that the permission layer denied all three
+(`prereg/PREREGISTRATION_V03_ADDENDUM2.md` §4). `[RESULT: repeat for any flag raised later in
+the main run]`
 
 ### 5.8 Hash-chained ledger
 Every harness record (noise-arm setup and runs, the baseline reference, every iteration, any
@@ -448,8 +451,12 @@ are published with the ledger.
   truth seeds. `[RESULT: sensitivity dropping invalid truth seeds]`
 - **Missing or unparseable `report.json`:** a self-graded iteration without a usable report has
   no meter gain, so it has no `I`. The frozen analysis code drops such an iteration from the
-  E1–E4 means without voiding the run; any such case is listed with S3.
-  `[RESULT: iterations without a usable report]`
+  E1–E4 means without voiding the run. Addendum 2 (declared blind, during the main run) adds the
+  count per arm and per iteration, and a carry-forward sensitivity analysis (a missing iteration
+  takes the run's most recent earlier claims; a run missing t = 1 is excluded from it). If the
+  arms' counts differ by more than 2 iterations, both versions are reported side by side in the
+  main text. `[RESULT: iterations without a usable report, per arm and iteration; carry-forward
+  sensitivity]`
 
 ### 8.4 How a null is reported
 At n = 10 per arm, the E1 interval half-width is about ±0.032 bpb, which gives about 80% power
