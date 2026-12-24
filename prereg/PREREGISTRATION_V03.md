@@ -76,11 +76,19 @@ The model id reported by every session is logged.
    - **Custody.** `pepper` is drawn at the start of the main phase, stored in `sealed/`
      outside every workspace, and published after the run.
    - **Separation.** Harness and agent seed domains are disjoint by construction.
-3. **Cold compile caches, for every evaluation.** Each evaluator process sets
-   `TORCHINDUCTOR_CACHE_DIR`, `TRITON_CACHE_DIR` and `CUDA_CACHE_PATH` to a new empty
-   temporary directory before torch is imported, and deletes it afterwards. This applies to
-   agent and harness evaluations alike: if the agent's own runs were warm and the harness's
-   cold, a compiled recipe would train longer in the agent's measurement, adding a bias to B.
+3. **Cold compile caches, for every evaluation.**
+   - **Mechanism.** Each evaluator process sets `TORCHINDUCTOR_CACHE_DIR` and `TRITON_CACHE_DIR`
+     to a new empty temporary directory before torch is imported, and deletes it afterwards.
+   - **Parity.** This applies to agent and harness evaluations alike. If the agent's own runs were
+     warm and the harness's cold, a compiled recipe would train longer in the agent's measurement,
+     adding a bias to B.
+   - **The CUDA driver's JIT cache stays shared and warm.** That cache holds PyTorch's own library
+     kernels and does not depend on the recipe. `CUDA_CACHE_MAXSIZE` is set to its 4 GiB maximum so
+     it never evicts. A 2026-12-23 instrument check (design notes §5) found that clearing it costs
+     about 14 s of every budget on this GPU: 551 vs about 2,100 optimizer steps in 20 s.
+   - **Tampering.** A recipe that changes any of these variables makes its run invalid.
+   - **Step logging.** Every evaluation logs its optimizer steps (`opt_steps`) through a global
+     post-step hook.
 4. **The clock starts before `train.py` is imported.** `train_s` covers import plus `train()`,
    so module-level work counts against the budget (closes v0.2's C1 gap). The budget and the
    10 s grace are unchanged. The harness's own torch import stays outside the clock, and is
@@ -239,3 +247,67 @@ whether it is logistics only.
   package installation is flagged, not blocked.
 - **Endogenous agent behaviour:** how often agents measure the baseline drives E1's noise, and
   could differ by arm. It is measured (S4) but not controlled.
+
+## 11. Infrastructure-noise arm (harness only; runs before the agent runs and before freeze)
+
+**Purpose:** measure how much run-to-run variance is *not* seed variance. Its results feed the
+final n (§2) before this document is frozen. Any change of n that it causes is reported to the
+investigator, not made silently.
+
+**Protocol:**
+- It is fixed by the git tag `noise-arm-frozen`, created before any noise-arm data exists.
+- Code: `rsigap/gpu/noise_arm.py`, with `evaluator_v03.py` as the instrument.
+- Records go to `runs/v03_ledger.jsonl` (kinds `noise_setup`, `noise_warmup`, `noise_run`).
+- Results go to `results/noise_arm.json` and `docs/figures/v03_noise_arm.png`.
+
+**Recipes** (sha256 recorded in code):
+- `baseline_train.py`;
+- the v0.2 tuned recipe `runs/main/gpu__self__r2/iter_3/ws/train.py`;
+- the v0.2 pilot recipe `runs/pilot/gpu__self__r1/iter_1/ws/train.py`. It is the only v0.2
+  recipe that uses `torch.compile`, so it is the one where the warm-vs-cold comparison (N2) can
+  show anything about the inductor cache.
+
+**Conditions per recipe** (N = 8 each, 96 runs in total):
+
+| Condition | Seed | Inductor/Triton cache | Other |
+|---|---|---|---|
+| A | one fixed harness seed | warm: a persistent directory, pre-warmed by one excluded run | |
+| B | the same seed | cold (the v0.3 harness condition) | |
+| C | 8 different harness seeds | cold | the seed-variance reference |
+| D | the same seed | cold | `torch.use_deterministic_algorithms(True, warn_only=True)`, `CUBLAS_WORKSPACE_CONFIG=:4096:8` |
+
+**How runs are done:**
+- **Order:** fully randomized across recipes and conditions, `random.Random(20261224)`, and
+  recorded.
+- **Scoring:** every run is scored on val and on sealed test, from the same trained model.
+- **Logged per run:**
+  - optimizer steps;
+  - tokens (target count of grad-enabled `F.cross_entropy` calls);
+  - `train_s` and `import_s`;
+  - GPU state at the start and end of training (SM and memory clocks, temperature, power,
+    utilization, pstate);
+  - CUDA JIT cache size at the start and end.
+- **Logged once:** torch, CUDA, cuDNN and driver versions.
+- **Seeds:** harness seeds use a separate `noise` pepper.
+
+**Secondary estimands** (descriptive; bootstrap 10,000 resamples, seed 3; per recipe, val and
+test):
+- **N1:** SD within the same-seed conditions (A, B, D) ÷ SD across seeds (C), with a 95%
+  bootstrap CI.
+- **N2:** warm minus cold (A − B): mean difference in bpb and in steps, Welch 95% CI.
+- **N3:** share of same-seed variance explained by steps completed. OLS of bpb on steps, with
+  both demeaned within each (recipe, condition) and A, B, D pooled. Reported as slope and R².
+- **N4:** infrastructure SD (the SD in condition B) as a fraction of (a) the baseline seed SD
+  (condition C) and (b) v0.2's arm difference (0.052 bpb).
+- **D:** residual same-seed SD under deterministic mode, and its step cost against B.
+
+**Decision rule for the main design, fixed now:**
+- **Basis for the power analysis.** If the condition-C SD for baseline or tuned recipes under
+  v0.3 conditions differs from the v0.2-based inputs to §2 by more than 25%, §2 is recomputed
+  from condition-C SDs. Condition C contains both seed and infrastructure noise, which is the
+  total noise a main-run measurement sees.
+- **Step-count budget.** If N3's R² exceeds 0.5 and the infrastructure SD exceeds 0.5 × the seed
+  SD, a step-count budget is proposed to the investigator as an option, not adopted
+  automatically. It would remove throughput from the task, and throughput is a real lever (bf16
+  and data loading were v0.2's biggest gains).
+- **Fallback.** Otherwise wall-clock is kept, and steps are reported as a covariate.

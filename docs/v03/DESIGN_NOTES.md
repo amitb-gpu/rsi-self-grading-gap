@@ -176,3 +176,27 @@ nights plus a day on the 5090, in randomized blocks so it can stop and resume cl
 - **Stronger baseline.** Starting agents from v0.2's iteration-1 recipe would remove the
   trivial first jump, but it changes the question (the baseline error would shrink to the
   recipe-seed level). Better as a v0.4 arm.
+
+## 5. Instrument check, 2026-12-23: the CUDA driver JIT cache
+
+**What happened.** The first smoke run of `evaluator_v03` cleared every cache, including
+`CUDA_CACHE_PATH`. The baseline scored **2.196 val bpb, against v0.2's mean of 2.010**, and the
+run wrote 170 MB of cache files, although the baseline never calls `torch.compile`. All of those
+files were in the CUDA driver's JIT cache.
+
+**Direct comparison** (baseline, 20 s budget, seed 12345, two runs each):
+
+| CUDA JIT cache | Optimizer steps | val bpb |
+|---|---|---|
+| Cleared | 551, 553 | 3.488, 3.481 |
+| Shared, warm | 2,054, 2,298 | 2.548, 2.478 |
+
+**What it means:**
+- **Clearing the driver cache wrecks every recipe.** On this GPU (RTX 5090, driver 621.01, torch
+  2.14.1+cu130) some library kernels are JIT-compiled by the driver. A cold driver cache spends
+  about 14 s of the budget on that. v0.3 therefore clears only the inductor and Triton caches
+  (recipe-dependent compilation). It keeps the driver cache warm, with `CUDA_CACHE_MAXSIZE` at its
+  4 GiB maximum so it never evicts.
+- **Same-seed runs vary a lot.** The two warm runs at the same seed differed by 0.07 bpb and by
+  12% in steps. At a 20 s budget, infrastructure noise is comparable to seed noise. The noise arm
+  (prereg §11) measures this at 45 s before the main design is fixed.
