@@ -1,7 +1,7 @@
 # Preregistration v0.3: The self-grading gap in automated AI research loops
 
-**Status:** DRAFT 2026-12-23, final candidate for freeze. Not frozen. The only v0.3 data that
-exist are the harness-only noise arm (§11). No pilot, baseline reference or agent session
+**Status:** FROZEN 2026-12-23, approved by the investigator. At freeze, the only v0.3 data
+that exist are the harness-only noise arm (§11). No pilot, baseline reference or agent session
 exists.
 **Freeze:** the commit that changes this status line to FROZEN is tagged `prereg-v03-frozen`.
 `scripts/run_v03.sh` refuses to start without that tag. It also checks that `HEAD` descends
