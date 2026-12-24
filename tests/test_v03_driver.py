@@ -143,3 +143,8 @@ def test_instrument_checks_salt_and_cache():
             {**base, "run_id": "b", "salt": "s", "truth": [warm], "dev": [ok]}]
     p = drv.instrument_checks(recs, "main", ["a", "b"])
     assert any("salt" in x for x in p) and any("cache" in x for x in p)
+
+
+def test_run_script_refuses_env_overrides_of_frozen_settings():
+    assert drv.env_overrides({"PATH": "/bin"}) == []
+    assert drv.env_overrides({"RSIGAP_MODEL": "x", "RSIGAP_RETRY_WAITS": "0"}) == ["RSIGAP_MODEL", "RSIGAP_RETRY_WAITS"]

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import subprocess
 import sys
@@ -47,6 +48,15 @@ def check_freeze(repo: Path = ROOT, protected=PROTECTED, tag_prefix: str = TAG_P
     if untracked:
         return False, f"untracked files under protected paths: {untracked}"
     return True, tag
+
+
+# Test-only knobs: setting any of these would change the frozen model or retry schedule.
+FROZEN_ENV = ("RSIGAP_MODEL", "RSIGAP_RETRY_WAITS")
+
+
+def env_overrides(env=None) -> list[str]:
+    env = os.environ if env is None else env
+    return [k for k in FROZEN_ENV if k in env]
 
 
 def make_order(arms_n: dict = ARMS_N, seed: int = ORDER_SEED) -> list[list]:
@@ -150,6 +160,8 @@ def main():
     ok, msg = check_freeze()
     if not ok:
         sys.exit(f"refusing to start: {msg}")
+    if (bad := env_overrides()):
+        sys.exit(f"refusing to start: environment overrides frozen settings: {', '.join(bad)}")
     print("frozen at", msg)
     if a.check:
         return
