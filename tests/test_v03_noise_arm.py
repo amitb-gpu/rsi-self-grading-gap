@@ -144,3 +144,9 @@ def test_analysis_recovers_planted_noise_structure():
     assert b["N2_warm_minus_cold"]["val_bpb"]["diff"] == pytest.approx(-0.03, abs=0.03)
     assert "A_val" in b["N1_same_seed_sd_over_seed_sd"] and "D_deterministic" in b
     assert out["N4_baseline_infra_sd_over_seed_sd"] > 0
+
+
+def test_records_keep_the_recipe_label_not_the_evaluator_file_name():
+    r = na.label({"recipe": "train.py", "bpb": 2.0, "valid": True}, kind="noise_run", recipe="baseline", condition="B",
+                 k=3, position=7)
+    assert r["recipe"] == "baseline" and r["recipe_file"] == "train.py" and r["condition"] == "B" and r["phase"] == "noise"

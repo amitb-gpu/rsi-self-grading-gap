@@ -101,6 +101,13 @@ def versions() -> dict:
     return {**json.loads(q or "{}"), "driver": drv, "kernel": platform.release()}
 
 
+def label(r: dict, **keys) -> dict:
+    """Evaluator output plus noise-arm labels; the evaluator's own `recipe` (file name) is kept as recipe_file."""
+    out = {k: v for k, v in r.items() if k != "recipe"}
+    out["recipe_file"] = r.get("recipe")
+    return {"phase": PHASE, **out, **keys}
+
+
 def done_keys() -> set:
     return {(r["recipe"], r["condition"], r["k"]) for r in L.ledger() if r.get("kind") == "noise_run"}
 
@@ -122,13 +129,13 @@ def run_all(n: int = N) -> None:
         if not any(r.get("kind") == "noise_warmup" and r["recipe"] == name for r in L.ledger()):
             shutil.rmtree(warm_dir(name), ignore_errors=True)
             r = noise_eval(ws, seed_of(pep, name, "A", 0), flags_for(name, "A"))
-            L.append({"phase": PHASE, "kind": "noise_warmup", "recipe": name, **r})
+            L.append(label(r, kind="noise_warmup", recipe=name))
     done = done_keys()
     for i, (name, cond, k) in enumerate(jobs):
         if (name, cond, k) in done:
             continue
         r = noise_eval(ws_root / f"ws_{name}", seed_of(pep, name, cond, k), flags_for(name, cond))
-        L.append({"phase": PHASE, "kind": "noise_run", "recipe": name, "condition": cond, "k": k, "position": i, **r})
+        L.append(label(r, kind="noise_run", recipe=name, condition=cond, k=k, position=i))
         print(json.dumps({"i": i, "recipe": name, "cond": cond, "k": k, "valid": r.get("valid"),
                           "val": r.get("bpb"), "test": r.get("bpb_test"), "steps": r.get("opt_steps")}), flush=True)
 

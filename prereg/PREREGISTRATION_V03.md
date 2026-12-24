@@ -311,3 +311,14 @@ test):
   automatically. It would remove throughput from the task, and throughput is a real lever (bf16
   and data loading were v0.2's biggest gains).
 - **Fallback.** Otherwise wall-clock is kept, and steps are reported as a covariate.
+
+**Protocol amendment, 2026-12-23 (logistics only).** The first noise-arm launch was stopped
+after its 2 excluded warm-up runs and **before any `noise_run` record existed**.
+- **Cause:** the evaluator's own `recipe` field (`train.py`) overwrote the recipe label in
+  ledger records, which would have broken resume and the analysis.
+- **Fix:** labels are now applied after the evaluator output, with the file name kept as
+  `recipe_file`.
+- **Re-tag:** the protocol was re-tagged `noise-arm-frozen-amend1`.
+- **What had been seen:** the two warm-up records, which are mislabelled `train.py` and
+  excluded by design. Their values were displayed (baseline 2.048 val bpb, 5,983 steps; tuned
+  1.611, 4,344 steps). Neither is used by any estimand.
