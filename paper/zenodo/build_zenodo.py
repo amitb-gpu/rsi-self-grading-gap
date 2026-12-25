@@ -46,6 +46,8 @@ CSS = """
 @page { size: Letter; margin: 17mm 17mm 18mm 17mm;
   @bottom-center { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8.5pt; color: #555; } }
 .keep { page-break-inside: avoid; break-inside: avoid; }
+h2, h3 { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+h2::after, h3::after { content: ""; display: block; height: 5em; margin-bottom: -5em; }
 body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.42; color: #111; }
 h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 8pt; }
 h2 { font-size: 12.5pt; margin: 16pt 0 5pt; border-bottom: 0.6pt solid #999; padding-bottom: 2pt; }
