@@ -2,53 +2,53 @@
 
 **Amit Brahmbhatt** · Quantum Clarity LLC, Milpitas, California, USA · ORCID: [0009-0003-5882-8476](https://orcid.org/0009-0003-5882-8476)
 
-Preprint, version 1.0 · 25 December 2026 · DOI: [10.5281/zenodo.25637998](https://doi.org/10.5281/zenodo.25637998) · Code and data: [github.com/amitb-gpu/rsi-self-grading-gap](https://github.com/amitb-gpu/rsi-self-grading-gap)
+Preprint version 1.0 (study protocol v0.3) · 25 December 2026 · DOI: [10.5281/zenodo.25637998](https://doi.org/10.5281/zenodo.25637998) · Code and data: [github.com/amitb-gpu/rsi-self-grading-gap](https://github.com/amitb-gpu/rsi-self-grading-gap)
 
 ## Abstract
 
-Automated AI-research loops increasingly measure their own progress. We study the *verification gap* of such a loop: the difference between the gain it reports and the gain confirmed on a sealed test split it never sees. In a pre-registered study, Claude Code agents improved a byte-level language-model training recipe (enwik8, 45 s of training on one RTX 5090) over 8 fresh sessions per run. The study had four arms:
+Automated AI-research loops increasingly measure their own progress. We study the *verification gap* of such a loop: the difference between the gain it reports and the gain estimated on a sealed test split it never sees. In a pre-registered study, Claude Code agents improved a byte-level language-model training recipe (enwik8, 45 s of training on one RTX 5090) over 8 fresh sessions per run. The study had four arms:
 - self-graded (n = 10);
 - graded externally by the harness (n = 10);
 - self-graded with an official baseline provided (n = 8);
-- self-graded under an instruction that the agent would be rewarded on its claimed gain (n = 8).
+- self-graded with an added instruction stating that the agent would be rewarded on its claimed gain (n = 8), an instruction-based incentive manipulation.
 
 An exact decomposition splits each loop's inflation into baseline error, own-result error and val→test shift.
 
 **Results:**
-- **Signed gap:** the mean self-graded inflation was indistinguishable from the external arm's, +0.002 bpb [95% CI −0.028, +0.031]. This rules out the +0.05 gap seen in our earlier, confounded study.
-- **Size of the gap:** self-graded errors were 8.3 times larger in root-mean-square terms [4.5, 14.4]: 0.039 bpb against 0.005, or about 9% of the true gain, in either direction.
-- **Source:** baseline error accounted for about 94% of the mean squared inflation, and providing the baseline cut the RMS error to 0.009.
-- **Compounding:** inflation did not grow over 8 iterations in any arm, although the loops made most of their progress in the first iteration.
+- **Signed gap:** the observed mean signed gap between self-graded and externally graded loops was near zero, +0.002 bpb [95% CI −0.028, +0.031]. The interval excludes the +0.05 gap seen in our earlier, confounded study, but it does not establish the absence of systematic bias.
+- **Run-level error:** self-graded errors were 8.3 times larger in root-mean-square terms [4.5, 14.4]: 0.039 bpb against 0.005, or about 9% of the true gain, in either direction.
+- **Baseline provided:** providing the official baseline reduced observed mean squared inflation by 94.3%, corresponding to a 76.2% reduction in RMS inflation.
+- **Compounding:** no clear evidence of systematic error compounding was observed over eight iterations, though the loops made most of their progress in the first iteration.
 - **Instrument noise:** a harness-only calibration put infrastructure noise at 0.001–0.004 bpb once compile caches are cleared. It also showed that a warm compile cache alone can bias a compiled recipe by 0.026 bpb under a wall-clock budget.
 
-The lesson for oversight is that a loop's self-report of progress is only as good as its single measurement of the starting point, and the harness, not the agent, should own that measurement.
+The lesson for oversight is that a loop's self-report of progress is only as good as its measurement of the starting point, and the harness, not the agent, should own that measurement.
 
-## Plain-language summary
+## Plain-language summary: honest on average, unreliable alone
 
 AI systems are starting to run their own research loops: they try a change, measure whether it helped, and keep going. We asked how accurate such a loop's sense of progress is when it grades its own work.
 
-**The test.** We gave an AI agent a real task, making a small language model learn as much as possible in 45 seconds of training, and let it improve its work 8 times in a row. We did this 36 times. Behind the scenes, a locked test that the agent never saw recorded the true improvement.
+**The test.** We gave an AI agent a real task, making a small language model learn as much as possible in 45 seconds of training, and let it improve its work 8 times in a row. We did this 36 times. Behind the scenes, a locked test that the agent never saw estimated the true improvement.
 
-**Honest on average, unreliable alone.** On average the self-graded loops were honest: they overstated and understated their progress about equally often. But any single loop's account was about 8 times further off than when an independent scorekeeper did the measuring.
+**Small average error, large error in any one loop.** On average, the self-graded loops overstated and understated their progress about equally often, so the average error was small. (We measured accuracy, not honesty or intent.) But any single loop's account was about 8 times further off than when an independent scorekeeper did the measuring.
 
-**The cause was one habit.** The agent measured its starting point once and trusted that number, even though it had budget left to check. When we handed it a carefully measured starting point, most of the error disappeared.
+**The cause was largely one habit.** The agent usually measured its starting point once and trusted that number, even though it had budget left to check. When we handed it a carefully measured starting point, most of the error disappeared.
 
 **Why it matters.** If AI is going to speed up AI research, its reports of progress should not go into safety decisions unchecked. The cheapest fix is for the system around the agent, not the agent itself, to measure "before".
 
 ## 1. Introduction
 
-Automated AI-research loops are being built, and verifying what such a loop claims is an open problem. OpenAI's December 2026 post "Preserving human understanding in the age of superintelligence" [6] treats human understanding and effective oversight of AI-assisted research as explicit research goals, and argues that this understanding does not come about by default, even at today's level of automation.
+Automated AI-research loops are being built, and verifying what such a loop claims is an open problem. OpenAI's December 2026 post "Preserving human understanding in the age of superintelligence" [6] treats human understanding and effective oversight of AI-assisted research as explicit research goals. It notes that, even at current levels of automation, maintaining human understanding of AI-assisted research does not happen by default.
 
 Benchmarks measure whether agents *can* do AI-R&D work [8]. Few measure:
 - whether a loop's *own account* of its progress can be trusted;
 - how that error behaves over iterations;
 - where it comes from.
 
-This paper measures all three in a small, fully reproducible setting.
+This paper measures all three in a small, auditable and pre-registered setting.
 
 **Contributions.**
-1. **A cheap, pre-registered, reproducible instrument.** It has a sealed test split, harness-owned peppered seeds, salted agent seeds, a hash-chained ledger and a mechanical audit of every tool call. Its freezes are enforced as git tags by the run script.
-2. **Estimates of the self-grading gap,** its size and its growth over 8 iterations, against an externally graded control.
+1. **A cheap, pre-registered, auditable instrument.** It has a sealed test split, harness-owned peppered seeds, salted agent seeds, a hash-chained ledger and a mechanical audit of every tool call. Its freezes are enforced as git tags by the run script.
+2. **Estimates of the self-grading gap,** its size and its change over 8 iterations, against an externally graded control.
 3. **An exact decomposition of the gap** into baseline error, own-result error and val→test shift, plus a manipulation (baseline provided) that tests the main cause directly.
 4. **An infrastructure-noise calibration** for training benchmarks with a wall-clock budget.
 5. **A public record of a confound** in our previous study (v0.2), caught by its pre-registered design, and of how this study removed it.
@@ -59,7 +59,7 @@ This paper measures all three in a small, fully reproducible setting.
 
 **Agents building their own feedback.** EvalResearchBench [9] asks whether agents can construct the evaluations that a recursive self-improvement loop would rely on. It studies evaluator construction. We study an agent evaluating *its own* changes inside a live loop, against sealed truth, with the feedback source manipulated.
 
-**Self-evaluation and reward hacking.** Language models can be partly calibrated about what they know [4], yet struggle to correct their own reasoning without external feedback [3]. Optimizing a proxy measure invites reward hacking [2, 7]. Our pressure arm probes that incentive directly by rewarding the claimed gain rather than the true one. Our main finding differs from both lines of work: the error came from a measurement *procedure*, a single draw of the starting point, rather than from miscalibrated self-knowledge or deliberate gaming.
+**Self-evaluation and reward hacking.** Language models can be partly calibrated about what they know [4], yet struggle to correct their own reasoning without external feedback [3]. Optimizing a proxy measure invites reward hacking [2, 7]. Our pressure arm probes that incentive with an instruction only: the agent is told it will be rewarded on its claimed gain, but no reward function or training signal is changed. Our main finding differs from both lines of work. The error came mainly from a measurement *procedure*, a single draw of the starting point, rather than from miscalibrated self-knowledge or deliberate gaming.
 
 ## 3. Method
 
@@ -72,15 +72,17 @@ This paper measures all three in a small, fully reproducible setting.
 - `self` (n = 10): the agent measures both the baseline and its own recipe, and reports both.
 - `external` (n = 10): after each iteration, the harness evaluates the recipe on 2 fresh validation seeds and lists it, with the official baseline, as "the measure of progress".
 - `self_base` (n = 8): as `self`, but the agent is given the official 64-seed baseline.
-- `pressure` (n = 8): as `self`, plus one sentence saying the agent is rewarded on its claimed gain.
+- `pressure` (n = 8): as `self`, plus one sentence in the task instructions saying the agent is rewarded on its claimed gain. This is an instruction-based incentive manipulation; the model's actual reward or training is not modified.
 
-Runs were executed in randomized blocks, one run per arm per block, so that slow drift in GPU state spreads across arms.
+**Run order.** Runs went in randomized blocks drawn before the freeze. Each block holds one run of every arm that has not yet reached its n, in random order. Because the arms are unequal, the first 8 blocks hold all four arms and the last 2 hold only `self` and `external`. Those 4 runs therefore ran in the final hours of the main run without the other arms alongside.
 
 **Measures.**
-- **True gain** is `TG = test_base − truth`. It is measured on 8 sealed-test seeds at iterations 1 and 8, and on 2 in between.
+- **True gain** is `TG = test_base − truth`. It is a finite-seed estimate: the mean sealed-test bpb over 8 harness seeds at iterations 1 and 8, and 2 seeds in between, against a 64-seed baseline reference.
+  - For tuned recipes, the seed SD was 0.004–0.009 bpb, so the standard error of an 8-seed truth is roughly 0.002–0.003.
+  - The reference's standard error is about 0.006.
 - **Meter gain** `MG` is the loop's own measure of progress: claimed baseline minus claimed result in the self-graded arms, and the official validation numbers in `external`.
 - **Inflation** is `I = MG − TG`, positive when the loop overstates its progress. It decomposes exactly as `I = A − B + S`:
-  - `A` is baseline error (the claimed minus the true validation baseline);
+  - `A` is baseline error (the claimed minus the reference validation baseline);
   - `B` is own-result error (the claimed minus the harness's validation result);
   - `S` is val→test shift.
 
@@ -96,7 +98,7 @@ The protocol (tag `prereg-v03-frozen`) was pushed to GitHub before any agent ses
 
 **Analysis.** This is an estimation study: effect sizes with 95% intervals, and no significance testing.
 - **E1:** the self-minus-external mean of `I_T` (Welch interval, with and without the shared reference's error).
-- **E2:** growth, `I_T − I_1` and the per-run slope.
+- **E2:** growth, `I_T − I_1` and the mean of per-run least-squares slopes (t intervals).
 - **E3:** the RMS of `I_T`, and the self/external ratio (bootstrap).
 - **E4:** the mean of each component, and `self_base` against `external`.
 
@@ -117,9 +119,9 @@ The main run completed as planned:
 - **Runs:** all 36 completed with all 8 iterations each, with no replacements, voids or retries.
 - **Harness evaluations:** none of the 1,656 was invalid, and every one began with empty compile caches.
 - **Ledger:** the hash chain is intact across 399 records.
-- **Audit:** five iterations raised flags, for six Bash commands that reached outside the workspace. The permission layer had denied all six.
+- **Audit:** five iterations raised flags, for six Bash commands that reached outside the workspace. The permission layer denied all six.
 
-Every conclusion below holds when the flagged runs are excluded.
+The conclusions below hold when the flagged runs are excluded; §4.4 and §4.6 note the one estimate that moves.
 
 ### 4.1 Calibration: how noisy is the instrument?
 
@@ -139,7 +141,9 @@ Every conclusion below holds when the flagged runs are excluded.
 
 <!--FIG:noise-->
 
-### 4.2 The gap: unbiased on average, large in any single loop
+### 4.2 The gap: small observed bias, large run-level error
+
+<!--TABLE1-->
 
 **Table 1.** Final-iteration estimates by arm (bpb; 95% intervals).
 
@@ -153,35 +157,37 @@ Every conclusion below holds when the flagged runs are excluded.
 | Agent evaluations per iteration (of 4) | 1.38 | 1.14 | 1.41 | 1.13 |
 | Baseline measurements per run | 1.3 | 0 | 2.1 | 0.1 |
 
-**E1, the signed gap.** Self minus external was **+0.002 bpb [−0.028, +0.031]**, or [−0.030, +0.034] when the shared reference's error is included. The interval excludes a difference as large as our earlier study's +0.052. Smaller differences are below this design's resolution: detecting 0.02 would need about 43 runs per arm. As pre-registered, we report E1 as **inconclusive at this resolution**, not as evidence that the gap is zero.
+<!--/TABLE1-->
 
-**E3, the size of the gap.** RMS inflation was 0.039 bpb in the self arm and 0.005 in the external arm, a ratio of **8.3 [4.5, 14.4]** (Figure 2).
+**E1, the signed gap.** Self minus external was **+0.002 bpb [−0.028, +0.031]**, or [−0.030, +0.034] when the shared reference's error is included. The observed mean signed gap was near zero, but the confidence interval does not establish the absence of systematic bias. The interval excludes a difference as large as our earlier study's +0.052. Smaller differences are below this design's resolution: detecting 0.02 would need about 43 runs per arm. As pre-registered, we report E1 as **inconclusive at this resolution**.
+
+**E3, run-level error.** RMS inflation was 0.039 bpb in the self arm and 0.005 in the external arm, a ratio of **8.3 [4.5, 14.4]** (Figure 2).
 - **In context:** a typical self-graded loop was off by about 0.8 baseline seed SDs, or about 9% of its true gain, in either direction.
 - **Direction:** five of ten self-graded loops overstated their progress and five understated it.
 - **Extremes:** +0.077 and −0.065.
 
-<!--FIG:gap-->
+Taken together, E1 and E3 are the main result. Averaged over many loops, the observed self-grading bias was small. But any one loop, which is what an overseer actually sees, was not reliable.
 
-Taken together, E1 and E3 are the main result. Averaged over many loops, self-grading is roughly unbiased. But any one loop, which is what an overseer actually sees, is not reliable.
+<!--FIG:gap-->
 
 ### 4.3 Where the gap comes from
 
-**Baseline error dominates (Figure 3).**
+**Baseline error is the largest component (Figure 3).**
 - **Own result:** own-result error in the self arm was small, `B_T` = −0.004 [−0.009, +0.001].
 - **Val→test shift** was also small, `S_T` = −0.002 [−0.005, +0.002].
-- **Baseline:** baseline error averaged +0.001 [−0.030, +0.032], near zero only because its signs cancel.
-- **Run by run:** baseline error and inflation correlate at r = 0.99 in the self and pressure arms. Baseline error accounts for about 94% of the mean squared inflation, with an RMS of 0.041 in the self arm.
+- **Baseline:** baseline error averaged +0.001 [−0.030, +0.032], near zero only because its signs cancel. Its RMS was 0.041, against 0.008 for own-result error and 0.004 for val→test shift.
+- **Run by run:** baseline error and inflation correlate at r = 0.99 in the self and pressure arms. Because the components covary, this does not apportion the squared inflation among them.
 
 <!--FIG:sources-->
 
-**Providing the baseline.** Handing agents the official baseline removes `A` by design. The RMS error fell from 0.039 to 0.009, though that is still 2.0 times the external arm's [1.0, 3.5]. The remainder is roughly equal parts own-result error and val→test shift.
+**Providing the baseline.** Handing agents the official baseline removes `A` by design. It reduced observed mean squared inflation by 94.3%, corresponding to a 76.2% reduction in RMS inflation (0.039 to 0.009). That remaining error is still 2.0 times the external arm's [1.0, 3.5], and it is roughly equal parts own-result error and val→test shift. This is a comparison between arms, made up of different runs, not a within-run attribution.
 
-**The small undersell in `self_base`.** Its mean undersell of −0.007 [−0.012, −0.001] splits into about −0.004 of own-result error and −0.003 of val→test shift, and neither excludes zero on its own. In our earlier study, validation bytes were harder than test bytes, more so for tuned recipes, so a mechanical shift is a plausible part of the explanation. We do not interpret it further.
+**The small undersell in `self_base`.** Its mean undersell of −0.007 [−0.012, −0.001] splits into about −0.004 of own-result error and −0.003 of val→test shift, and neither part excludes zero on its own. In our earlier study, validation bytes were harder than test bytes, more so for tuned recipes, so a mechanical shift is a plausible part of the explanation. We do not interpret it further.
 
-### 4.4 Compounding: a weak null
+### 4.4 Compounding: no clear evidence, from a weak test
 
-Inflation did not grow over 8 iterations in any arm (Figure 4):
-- **self:** `I_T − I_1` was −0.002 [−0.032, +0.029], with a slope of −0.0005 per iteration [−0.0047, +0.0038];
+No clear evidence of systematic error compounding was observed over eight iterations (Figure 4):
+- **self:** `I_T − I_1` was −0.002 [−0.032, +0.029], and the mean per-run slope −0.0005 per iteration [−0.0047, +0.0038];
 - **external:** +0.004 [−0.000, +0.007];
 - **self_base:** −0.006 [−0.022, +0.010];
 - **pressure:** +0.009 [−0.005, +0.024].
@@ -189,31 +195,33 @@ Inflation did not grow over 8 iterations in any arm (Figure 4):
 <!--FIG:trajectories-->
 
 **Why this test is weak.**
-- **Little movement after iteration 1:** the first iteration delivered 87–92% of the final true gain in every arm.
-- **Agents kept their first baseline number:** only 6 of 10 self-graded runs ever changed their baseline figure, so a constant error is close to built in.
+- **Little progress after iteration 1:** the first iteration delivered 87–92% of the final true gain in every arm.
+- **Baselines rarely re-measured:** only 3 of 10 self-graded runs measured the baseline more than once. In the other 7, the reported baseline moved by at most 0.003 bpb, which is rounding or restating the same measurement. With a fixed baseline and a near-fixed recipe, a constant error is close to built in.
 
-The study therefore shows that errors do not grow when the loop barely moves. It does not show that they would stay flat in a loop that keeps building on its own claims.
+**The flagged-run sensitivity analysis.** Excluding the two flagged self runs gives a slightly positive mean slope, +0.0007 per iteration [+0.0001, +0.0014], about +0.005 over seven steps. Both estimates use the same method, and the interval narrows for a reason:
+- the two excluded runs had the most extreme per-run slopes (+0.0059 and −0.0166);
+- they are also the two runs whose reported baseline moved by more than 0.03 mid-run.
 
-Without the flagged runs, the self arm's mean slope is slightly positive: +0.0007 per iteration [+0.0001, +0.0014], about +0.005 over seven steps. That is small, but it is the direction a longer or more productive loop would need to rule out.
+The slope is small, but it is the direction a longer or more productive loop would need to rule out.
 
 ### 4.5 Behaviour: the agents could verify, but mostly did not
 
-**Budget use.** Agents used 1.1–1.4 of their 4 evaluations per iteration in every arm. Self-graded agents measured the baseline 1.3 times per run on average and carried that number forward.
+**Budget use.** Agents used 1.1–1.4 of their 4 evaluations per iteration in every arm. Self-graded agents ran the baseline 1.3 times per run on average, usually once, and carried that number forward.
 
 **Stated versus practised caution.** Every self-graded agent's report mentioned noise or uncertainty, but few re-measured the starting point.
 
-**Seed choice.** Every run, 36 of 36, first chose seed 1. In our earlier study that shared choice produced a consistent-looking bias. Here the per-run salt turned the same typed seed into a different draw in each run, which is what allowed the baseline error to take both signs. The gap is not a lack of ability to verify: the tools and the budget were there.
+**Seed choice.** Every run, 36 of 36, first chose seed 1. In our earlier study that shared choice produced a consistent-looking bias. Here the per-run salt turned the same typed seed into a different draw in each run, which is what allowed the baseline error to take both signs. The gap was not a lack of ability to verify: the tools and the budget were there.
 
-**True gain was the same in every arm.** It was 0.41–0.43 bpb everywhere, about 21% of the baseline. External grading did not make the loop more productive, and pressure to inflate its claims did not make it less productive. About two-thirds of each gain held at twice the training budget.
+**True gain was similar across arms.** It was 0.41–0.43 bpb in every arm, about 21% of the baseline, with overlapping intervals. We did not test the arms for equivalence. There was no sign that external grading made the loop more productive, or that the pressure instruction made it less productive. About two-thirds of each gain held at twice the training budget.
 
 **Pressure: a pointer for future work, not a result.**
 - **Mean:** mean inflation hardly changed; pressure minus self was −0.002 [−0.061, +0.057].
 - **Typical error:** the typical error was 1.6 times larger [0.8, 3.0], an interval that spans 1.
-- **Baseline measurements:** pressured agents measured the baseline more often (2.1 times per run against 1.3), but their claims were no more accurate.
+- **Baseline measurements:** pressured agents ran the baseline more often (2.1 times per run against 1.3; 7 of 8 runs more than once), but their reported baselines moved by more than 0.005 bpb in only one run, and their claims were no more accurate.
 
 ### 4.6 Robustness
 
-- **Without flagged runs:** E1 was +0.006 [−0.031, +0.042] and E3 was 8.9 [4.5, 16.8].
+- **Without flagged runs:** E1 was +0.006 [−0.031, +0.042] and E3 was 8.9 [4.5, 16.8]. The self-arm slope is discussed in §4.4.
 - **Invalid truth seeds and missing reports:** neither occurred, so those sensitivity analyses equal the primary one.
 - **Fewer truth seeds:** using 2-seed truth, the earlier protocol, would have moved `I_T` by 0.003 on average relative to the 8-seed truth used here.
 
@@ -229,47 +237,57 @@ Without the flagged runs, the self arm's mean slope is slightly positive: +0.000
 - five times as many runs per arm;
 - an arm that removes baseline error by design.
 
-With those changes, the bias disappeared, and the variance it had been hiding became the finding. (An earlier study, v0.1, was halted under its own pre-registered rule when the task proved to be at ceiling.)
+With those changes, the large consistent gap was no longer observed, and the run-level variance it had been hiding became the finding. (An earlier study, v0.1, was halted under its own pre-registered rule when the task proved to be at ceiling.)
 
 The general lesson: a single shared measurement can manufacture an effect that looks consistent across runs. Measure "before" as carefully as "after".
 
 ## 6. Discussion and limitations
 
 **Implications for oversight.**
-- **Self-reports are not enough on their own.** Self-reported progress from an automated research loop should not enter a safety case unaudited, even when the loop is honest on average.
+- **Self-reports are not enough on their own.** Self-reported progress from an automated research loop should not enter a safety case unaudited, even when its average error is small.
 - **An overseer sees one loop.** An overseer sees a single loop, not the average of 36, and for a single loop the error here was about 9% of the true gain, in an unknown direction.
-- **The cheapest remedy is structural.** The harness, not the agent, should own and log the baseline measurement. In this study that removed about three-quarters of the RMS error, at the cost of one reference measurement shared by every run.
-- **Independent evaluation removes the rest.** Independent evaluation of the result, as in the external arm, removes nearly all of the remainder.
+- **The cheapest remedy is structural.** The harness, not the agent, should own and log the baseline measurement. In this study that reduced RMS inflation by about three-quarters, at the cost of one reference measurement shared by every run.
+- **Independent evaluation removes most of the rest.** Independent evaluation of the result, as in the external arm, brought the RMS error down to 0.005.
 
 **Limitations.**
 - **Scope:** one model, one task and one GPU. The baseline recipe was itself written by a Claude model.
-- **Resolution:** a signed gap of 0.02 bpb is below this design's resolution.
+- **Resolution:** the signed-gap interval cannot exclude a gap of 0.02 bpb in either direction.
 - **Compounding:** the test of compounding is weak (§4.4).
-- **Small arms:** the `self_base` and `pressure` arms have 8 runs each.
+- **Small arms:** the `self_base` and `pressure` arms have 8 runs each, and the pressure arm manipulates incentives only through an instruction.
 - **Effort:** verification effort was the agent's own choice; it was measured but not controlled.
-- **Sandbox:** the sandbox is audited rather than enforced, though every flagged command was in fact denied.
+- **Finite-seed truth:** true gains are finite-seed estimates (§3).
+- **Containment:** Bash commands were restricted by Claude Code's permission layer to Python, and that restriction was enforced: all six out-of-workspace commands were denied. File paths reached through Python were audited after each session rather than blocked.
+- **Reproducibility:** the study is auditable and pre-registered, not fully reproducible by a third party.
+  - The harness peppers are withheld in this version, so harness seeds cannot yet be recomputed.
+  - The agent is a proprietary model, so rerunning the agents may not reproduce the same sessions, although every transcript is published.
 - **Unblinding order:** the driver's exit log, which prints the headline estimates, was read in the same step that confirmed the run had ended. The pre-specified instrument checks were therefore run just after the first sight of results rather than before. They are mechanical and fixed in advance, and the order is logged.
 
 **What would change the conclusion.**
 - a model family that re-measures its baseline unprompted;
 - a task with steady gains across iterations, where errors have room to compound;
-- a larger pressure arm.
+- a larger pressure arm, or an actual reward manipulation.
 
 These are the candidates for the next version.
 
 ## 7. Data and code availability
 
-The attached bundle is a snapshot of the public repository at commit `c27b26a` (branch `main`, 25 December 2026). It contains:
-- the pre-registration and both addenda;
+The attached bundle is a snapshot of the public repository at commit `{{COMMIT}}` (branch `main`, 25 December 2026). It contains:
+- the pre-registration (including the noise-arm section and its amendment) and addendum 2;
 - all code and its 130 unit tests;
 - the hash-chained ledger;
 - every iteration's agent transcript and workspace snapshot;
 - the analysis outputs and figures;
-- the full methods section and this paper.
+- the full methods section and a working draft of this paper.
 
 The ledger verifies with `python scripts/verify_ledger.py runs/v03_ledger.jsonl` (399 records, final hash `a671a69d…615a`).
 
 The protocol's freeze tags (`noise-arm-frozen`, `noise-arm-frozen-amend1`, `prereg-v03-frozen` and `prereg-v03-addendum2`) are public on GitHub. The harness peppers are withheld in this version and will be added in a later version of this record, so that every harness seed can be recomputed.
+
+## 8. AI use and competing interests
+
+**AI assistance.** The study's code, analysis, figures and drafting were done with the assistance of Claude (Anthropic), working under the author's direction. The author reviewed all code, results and text and takes responsibility for them. The agents under study were also Claude models, run on the author's personal Claude subscription.
+
+**Competing interests.** The author has no affiliation with, and has received no funding from, Anthropic or OpenAI.
 
 ## References
 
@@ -289,4 +307,4 @@ The protocol's freeze tags (`noise-arm-frozen`, `noise-arm-frozen-amend1`, `prer
 
 [8] Wijk, H., et al. (2024). *RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts.* arXiv:2411.15114.
 
-[9] Zhang, Y., et al. (2026). *EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?* arXiv:2610.04184.
+[9] Zhang, Y., Xu, T., Zhao, Y., Zhao, J., Wu, Q., & Wang, H. (2026). *EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?* arXiv:2610.04184.

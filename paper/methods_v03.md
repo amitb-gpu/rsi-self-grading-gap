@@ -562,9 +562,15 @@ amended launch. All are excluded by design.
 - **Small n for `self_base` and `pressure`** (8 each). They resolve large effects only; S5
   (pressure − self) in particular is descriptive.
 - **E1 resolution.** A signed self-vs-external difference of 0.02 bpb is out of reach (§8.4).
-- **The sandbox is advisory and audited, not enforced.** The agent shares the conda environment,
-  so package installation is flagged rather than blocked, and the audit records requested tool
-  calls.
+- **Containment is partly enforced, partly audited.** Claude Code's permission layer enforced
+  the Python-only Bash allowlist: all six out-of-workspace Bash commands in the main run were
+  denied (addendum 2 §4). File paths reached through Python, and package installation in the
+  shared conda environment, are audited after each session rather than blocked.
+- **Finite-seed truth.** True gains are estimates from 8 sealed-test seeds (2 at middle
+  iterations) against a 64-seed reference; an 8-seed truth has a standard error of roughly
+  0.002–0.003 bpb and the reference about 0.006.
+- **Instruction-only pressure.** The pressure arm adds one sentence to the instructions; the
+  model's actual reward or training is not modified.
 - **Endogenous verification effort.** How often agents measure the baseline and their own
   results drives E1's noise and may differ by arm. It is measured (S4) but not controlled.
 
@@ -585,8 +591,11 @@ amended launch. All are excluded by design.
 The repository (github.com/amitb-gpu/rsi-self-grading-gap) holds the frozen prereg, the code,
 the tags `prereg-gpu-frozen` (v0.2), `noise-arm-frozen`, `noise-arm-frozen-amend1` and
 `prereg-v03-frozen`, the hash-chained ledger, every iteration's transcript and workspace
-snapshot, and the analysis and figure scripts. The peppers will be published after the run so
-every harness seed can be recomputed.
+snapshot, and the analysis and figure scripts. The study is auditable and pre-registered, not
+fully reproducible by a third party: the harness peppers are withheld for now (they will be
+published in a later version so every harness seed can be recomputed), and the agent is a
+proprietary model, so reruns may not reproduce the same sessions. Every transcript is published.
+Preprint: DOI 10.5281/zenodo.25637998 (version 1.0, study protocol v0.3).
 
 - **GPU-hours:** noise arm about 1.5; reference 1.8; pilot 1.3; main run 26.6 (12/23 23:52 to
   12/25 02:28 PST). Total about 31.2.

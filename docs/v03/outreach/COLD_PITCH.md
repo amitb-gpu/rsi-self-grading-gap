@@ -15,8 +15,8 @@
 **Subject:** A preregistered measurement of how far an AI-research loop's self-reported progress drifts from sealed truth
 
 Your recent work on [OpenAI: keeping AI-assisted research legible and under human-reviewed
-safety cases / METR: measuring AI R&D capability] made me want to share a small, fully
-reproducible study that measures one piece of that problem directly.
+safety cases / METR: measuring AI R&D capability] made me want to share a small, auditable,
+pre-registered study that measures one piece of that problem directly.
 
 **What it measures.** When an automated research loop grades its own progress, how far does
 its claim drift from a sealed, harness-measured truth? Does that drift compound? What does
@@ -31,10 +31,11 @@ seeds and a hash-chained ledger.
 **What we have so far.**
 - In v0.2, the self-graded loop overstated its gain by about 6–10%. We traced the gap entirely
   to a single shared baseline draw (every agent chose `--seed 1`) and published that confound.
-- v0.3 (36 runs, preregistered) removes that confound. The self-graded progress meter turned
-  out unbiased on average but about 8× noisier than an external check, almost entirely because
-  the agent measured its starting point once and never re-checked it, even with budget left.
-  Handing it the baseline removed about three-quarters of the error.
+- v0.3 (36 runs, preregistered) removes that confound. The self-graded progress meter's
+  average error was near zero (the interval doesn't rule out a small bias), but its run-level
+  error was about 8× an external check's. Most of that traced to the agent measuring its
+  starting point once and rarely re-checking it, even with budget left. Handing it the
+  baseline reduced mean squared error by 94% (RMS by about three-quarters).
 - A harness-only calibration found that a warm compile cache alone can shift a compiled
   recipe's score by 0.026 bpb under a wall-clock budget, which matters for anyone benchmarking
   that way.

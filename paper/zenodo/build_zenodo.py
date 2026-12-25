@@ -23,7 +23,9 @@ import markdown
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "paper" / "zenodo" / "description_v03.md"
 OUT = ROOT / "paper" / "zenodo" / "out"
-COMMIT = "c27b26a"
+# The bundle snapshots the local `main` branch; push main before uploading so §7 stays true.
+REF = "main"
+COMMIT = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "--short=7", REF], text=True).strip()
 DOI = "10.5281/zenodo.25637998"
 PDF_NAME = "self_grading_gap_v03.pdf"
 ZIP_NAME = "rsi-self-grading-gap-v0.3-bundle.zip"
@@ -41,7 +43,9 @@ FIGS = {
 }
 
 CSS = """
-@page { size: Letter; margin: 18mm 17mm 18mm 17mm; }
+@page { size: Letter; margin: 17mm 17mm 18mm 17mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: Georgia, serif; font-size: 8.5pt; color: #555; } }
+.keep { page-break-inside: avoid; break-inside: avoid; }
 body { font-family: Georgia, 'Times New Roman', serif; font-size: 10.5pt; line-height: 1.42; color: #111; }
 h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 8pt; }
 h2 { font-size: 12.5pt; margin: 16pt 0 5pt; border-bottom: 0.6pt solid #999; padding-bottom: 2pt; }
@@ -77,12 +81,26 @@ def md_to_html(text: str) -> str:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    src = SRC.read_text()
+    raw = SRC.read_text()
+    src = raw.replace("{{COMMIT}}", COMMIT)
 
     # 1. Zenodo description body: no images; point readers to the PDF for figures.
-    body = re.sub(r"\n<!--FIG:\w+-->\n", "\n", src)
+    body = re.sub(r"\n<!--(FIG:\w+|/?TABLE1)-->\n", "\n", src)
     body = body.replace("· Code and data:", "· Figures in the attached PDF · Code and data:", 1)
     (OUT / "description_v03.html").write_text(md_to_html(body))
+
+    # 1b. Repository copy of the paper text: paper/draft_v03.md, same source, figures as image links.
+    def md_fig(m: re.Match) -> str:
+        name, cap = FIGS[m.group(1)]
+        return f"![{cap.split('. ', 1)[0]}](../docs/figures/{name})\n\n*{cap}*"
+    draft = raw.replace("commit `{{COMMIT}}`", "the commit named in its `BUNDLE_README.md`")
+    draft = re.sub(r"<!--/?TABLE1-->\n\n?", "", draft)
+    draft = re.sub(r"<!--FIG:(\w+)-->", md_fig, draft)
+    note = ("*Generated from `paper/zenodo/description_v03.md` by `paper/zenodo/build_zenodo.py`; "
+            "this is the text of the Zenodo preprint (version 1.0, study protocol v0.3). "
+            "Edit the source, not this file. Full methods: `paper/methods_v03.md`.*\n\n")
+    first_break = draft.index("\n## ")
+    (ROOT / "paper" / "draft_v03.md").write_text(draft[:first_break + 1] + note + draft[first_break + 1:])
 
     # 2. Print version with embedded figures.
     def fig(m: re.Match) -> str:
@@ -91,6 +109,7 @@ def main() -> None:
         return f'\n<figure><img src="data:image/png;base64,{b64}"/><figcaption>{cap}</figcaption></figure>\n'
     printed = md_to_html(src)
     printed = re.sub(r"<!--FIG:(\w+)-->", fig, printed)
+    printed = printed.replace("<!--TABLE1-->", '<div class="keep">').replace("<!--/TABLE1-->", "</div>")
     page = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Self-Grading Gap</title><style>{CSS}</style></head><body>{printed}</body></html>'
     html_path = OUT / "self_grading_gap_v03.html"
     html_path.write_text(page)
