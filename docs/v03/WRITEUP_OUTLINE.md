@@ -3,8 +3,9 @@
 **Working title:** *The self-grading gap: how far an automated AI-research loop's sense of
 progress drifts from sealed truth*
 
-**Status:** structure and positioning only. Every v0.3 number is a placeholder ⟦…⟧ until the
-main run is analysed. v0.2 numbers are final.
+**Status (2026-12-25):** superseded by the full draft, `paper/draft_v03.md`, with v0.3 results.
+This outline is kept as the record of the planned structure. Its placeholders were filled in
+the draft, not here.
 
 ---
 
@@ -80,7 +81,7 @@ intervals (E1, E2, E3, E4), noise-arm calibration, one-sentence implication for 
 - **4.2 Arms.**
   - `self`, `external`, `self_base` (official baseline given), and ⟦pressure⟧;
   - T = 8 fresh sessions per run;
-  - n = ⟦16 / 16 / 8 / 8⟧;
+  - n = 10 / 10 / 8 / 8;
   - randomized blocks.
 - **4.3 Measures.** TG, MG, I = MG − TG; decomposition I = A − B + S (exact identity).
 - **4.4 Integrity.**

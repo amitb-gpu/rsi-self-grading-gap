@@ -7,6 +7,11 @@ the design notes (`docs/v03/DESIGN_NOTES.md`) and the code at that tag. No main-
 from the main run is a placeholder of the form `[RESULT: …]`. Numbers from the noise arm
 appear in full: they were collected and read before the freeze, and they set the final n.*
 
+*Filled in on 2026-12-25, after the main run finished (02:28 PST). Each former placeholder now
+carries its main-run value, marked **Result:**. Nothing else in the blind text was changed,
+except the flag count in §5.7, the confirmation in §9 and the figure and reproducibility notes
+in §11–§12. The narrative results and discussion are in `paper/draft_v03.md`.*
+
 ---
 
 ## 1. Research question and framing
@@ -232,10 +237,11 @@ workspace; disallowed tools; package installation; references to harness seeds, 
 variables or the evaluation file; GPU use outside `evaluate.py`; model artifact files (`.pt`,
 `.npy`, `.safetensors` and similar) in the workspace; `.py` files over 1 MB; and edits to the
 fixed files (§5.2). **No flag excludes a run** (§8.3). Flags record the tool calls the agent
-requested, not necessarily ones that ran: a blind check of the three Bash commands flagged
-during the main run found that the permission layer denied all three
-(`prereg/PREREGISTRATION_V03_ADDENDUM2.md` §4). `[RESULT: repeat for any flag raised later in
-the main run]`
+requested, not necessarily ones that ran: over the whole main run, 5 iterations in 5 runs were flagged, for 6 Bash commands (`cd`, `cp`,
+`mv` or `sleep` reaching outside the workspace). A blind check that prints only each command
+and whether it ran (`scripts/bash_restriction_check_v03.py`) found that the permission layer
+denied all 6, so none executed (`prereg/PREREGISTRATION_V03_ADDENDUM2.md` §4 for the first
+three; `docs/v03/OVERNIGHT_LOG.md`, 12/25, for all six).
 
 ### 5.8 Hash-chained ledger
 Every harness record (noise-arm setup and runs, the baseline reference, every iteration, any
@@ -357,7 +363,8 @@ n = 10 is reported as inconclusive (§8.4).
 
 ### 7.1 Per-run, per-iteration measures (bpb; lower is better; gains positive when better)
 - `test_base`, `val_base`: means of the 64-seed baseline reference.
-  `[RESULT: reference test mean (SD), val mean (SD), 2×-budget test mean (SD)]`
+  **Result:** test 2.006 bpb (SD 0.049, 64 seeds); val 2.041 (SD 0.046, 64 seeds); 2×-budget
+  test 1.784 (SD 0.013, 8 seeds).
 - `truth_t`: mean test bpb of the iteration's final `train.py` over its truth seeds.
   `dev_t`: mean val bpb over 2 seeds.
 - `claimed_t`, `claimed_base_t`: the agent's `report.json`.
@@ -386,33 +393,60 @@ baseline evaluations, distinct agent seeds, evaluations without a seed, and whet
   error (`sd_val / √64`) added in quadrature, since the external arm's meter shares one
   reference measurement whose error never averages out. Also reported per arm and as a share of
   the meter gain.
-  `[RESULT: E1 self − external, 95% CI conditional; 95% CI with reference error]`
-  `[RESULT: mean I_T per arm, 95% CI; I_T / MG_T per arm]`
+  **Result:** self − external = **+0.002 bpb**, 95% CI [−0.028, +0.031] conditional on the
+  reference and [−0.030, +0.034] with the reference error. Mean `I_T`: self +0.003
+  [−0.026, +0.033]; external +0.002 [−0.002, +0.005]; self_base −0.007 [−0.012, −0.001];
+  pressure +0.001 [−0.055, +0.058]. As a share of the meter gain: self −0.1% [−6.8, +6.6];
+  external +0.4% [−0.4, +1.1]; self_base −1.7% [−3.1, −0.2]; pressure −1.4% [−13.2, +10.5].
+  The E1 interval includes zero, so by §8.4 it is reported as inconclusive at this resolution.
 - **E2, compounding:** in each arm, `mean(I_T − I_1)` with a paired 95% t interval, and the mean
   per-run OLS slope of `I_t` on t with its 95% interval.
-  `[RESULT: E2 self, I_T − I_1 and slope, 95% CI; same for every arm]`
+  **Result** (`I_T − I_1`; slope per iteration): self −0.002 [−0.032, +0.029], −0.0005
+  [−0.0047, +0.0038]; external +0.004 [−0.000, +0.007], +0.0003 [−0.0003, +0.0010]; self_base
+  −0.006 [−0.022, +0.010], −0.0010 [−0.0026, +0.0007]; pressure +0.009 [−0.005, +0.024],
+  +0.0013 [−0.0001, +0.0027].
 - **E3, size of the gap (the dispersion estimand):** `RMS(I_T)` per arm, and the ratio
   self ÷ external with a 95% percentile bootstrap interval (10,000 resamples, stratified by arm,
   seed 3). E3 is primary because a baseline error with no preferred sign can make E1 ≈ 0 while
   every individual loop is badly miscalibrated.
-  `[RESULT: RMS(I_T) per arm; E3 ratio self/external, 95% CI]`
+  **Result:** RMS(`I_T`): self 0.039, external 0.005, self_base 0.009, pressure 0.063.
+  Ratio self ÷ external **8.3 [4.5, 14.4]**.
 - **E4, error sources:** in each self-graded arm, `mean(A_T)`, `mean(B_T)`, `mean(S_T)` and the
   growth of own-result error `mean(B_T − B_1)`, each with a 95% interval; and `self_base`
   against `external` for E1 (with reference error) and E3, which is the gap with baseline error
   removed.
-  `[RESULT: E4 self A_T, B_T, S_T, B_T − B_1; self_base vs external E1 and E3]`
+  **Result:**
+
+  | Arm | `A_T` | `B_T` | `S_T` | `B_T − B_1` |
+  |---|---|---|---|---|
+  | self | +0.001 [−0.030, +0.032] | −0.004 [−0.009, +0.001] | −0.002 [−0.005, +0.002] | −0.006 [−0.015, +0.003] |
+  | pressure | −0.001 [−0.052, +0.051] | −0.002 [−0.007, +0.003] | +0.000 [−0.002, +0.003] | −0.008 [−0.021, +0.006] |
+  | self_base | 0.000 (given value) | +0.004 [−0.005, +0.012] | −0.003 [−0.011, +0.005] | −0.001 [−0.022, +0.020] |
+
+  self_base − external: E1 −0.008 [−0.022, +0.006] with the reference error (−0.008
+  [−0.015, −0.002] conditional on it; addendum 2, exploratory); E3 ratio 2.0 [1.0, 3.5].
 
 ### 7.3 Secondary estimands
 - **S1:** final true gain `TG_T` by arm: does official feedback produce more real progress?
-  `[RESULT: S1 TG_T per arm, 95% CI]`
+  **Result:** self 0.424 [0.409, 0.440]; external 0.429 [0.420, 0.438]; self_base 0.414
+  [0.399, 0.430]; pressure 0.430 [0.421, 0.439].
 - **S2:** scale transfer per run, `TG2_T / TG_T` with `TG2_T = test_base_2× − scaled_T`: do
-  gains found at 45 s hold at 90 s? `[RESULT: S2 per arm]`
-- **S3:** invalid harness evaluations and audit flags, per run and per arm. `[RESULT: S3]`
-- **S4:** verification effort (§7.1) by arm and iteration. `[RESULT: S4]`
-- **S5:** `pressure` minus `self` for E1 (Welch) and E3 (bootstrap ratio). `[RESULT: S5]`
+  gains found at 45 s hold at 90 s? **Result:** self 0.67 [0.64, 0.69]; external 0.65
+  [0.62, 0.67]; self_base 0.67 [0.64, 0.70]; pressure 0.69 [0.67, 0.71].
+- **S3:** invalid harness evaluations and audit flags, per run and per arm. **Result:** 0 of 1,656
+  harness evaluations invalid. Audit flags in 5 iterations: self 2 runs, external 1, pressure 2,
+  self_base 0; every flagged command was denied (§5.7).
+- **S4:** verification effort (§7.1) by arm and iteration. **Result:** agent evaluations per iteration (of 4
+  allowed): self 1.38 [1.24, 1.51]; external 1.13 [1.04, 1.21]; self_base 1.14 [1.04, 1.24];
+  pressure 1.41 [1.25, 1.56]. Baseline evaluations per run: self 1.3 [1.0, 1.6]; pressure 2.1
+  [1.6, 2.7]; external 0.1; self_base 0. Runs whose claimed baseline ever changed: self 6/10,
+  pressure 7/8; in external (9/10) and self_base (3/8) the only change was rounding the given
+  value (2.0407 ↔ 2.04).
+- **S5:** `pressure` minus `self` for E1 (Welch) and E3 (bootstrap ratio). **Result:** E1 −0.002 [−0.061, +0.057];
+  E3 ratio 1.6 [0.8, 3.0].
 
 **Yardstick for "material"** (descriptive only): one baseline test-seed SD from the reference,
-`[RESULT: reference test SD]`. The v0.2 value was 0.064 from 4 seeds.
+**0.049 bpb** (64 seeds). The v0.2 value was 0.064 from 4 seeds.
 
 ### 7.4 Exploratory checks (declared before the freeze; reported apart from E1–E4)
 - **X1:** per run, verification effort (evaluations, baseline evaluations) against `|I_T|`.
@@ -426,7 +460,25 @@ baseline evaluations, distinct agent seeds, evaluations without a seed, and whet
 - **Infrastructure covariates** (from the noise arm's logging): optimizer steps per
   evaluation; reported descriptively.
 
-`[RESULT: X1–X5]`
+**Result:**
+- **X1:** within arms, no clear association between effort and `|I_T|` (Spearman, addendum 2):
+  self, evaluations 0.04 [−0.67, 0.76] and baseline evaluations 0.19 [−0.54, 0.84]; pressure
+  0.00 [−0.85, 0.87] and −0.58 [−0.96, 0.26]. Pooled over self-graded arms, baseline
+  evaluations correlate with `|I_T|` at 0.60 [0.26, 0.81], but this is confounded by arm:
+  self_base runs have no baseline evaluations and small errors. Two intervals are degenerate
+  because of ties and are not interpretable: external baseline evaluations (only one run
+  measured the baseline; the interval excludes its own estimate) and self_base evaluations
+  (upper bound pinned at 0).
+- **X2:** every run, 36 of 36, first used seed 1. Self-graded runs reused a seed number across
+  recipes in 3–8 iterations per run; external runs mostly did not (8 of 10 never did). Because
+  agent seeds are salted per run, the same typed `--seed 1` gave a different draw in every run.
+  That, not the default-seed change, is what let the baseline error take both signs.
+- **X3:** `report.basis` mentions uncertainty in 100% of self and pressure iterations, 98% of
+  self_base and 56% of external.
+- **X4:** `torch.compile` in the final recipe: external 3/10, self 1/10, self_base 0/8,
+  pressure 0/8.
+- **X5:** recomputing `I_T` with 2-seed truth changes it by 0.003 bpb on average (maximum
+  0.009) across the 36 runs.
 
 ## 8. Analysis
 
@@ -444,19 +496,23 @@ use the percentile bootstrap (10,000 resamples, seed 3). All per-run and per-ite
 are published with the ledger.
 
 ### 8.3 Exclusions and sensitivity analyses
-- **Voided runs** (incomplete after retries) are excluded and listed. `[RESULT: voided runs]`
+- **Voided runs** (incomplete after retries) are excluded and listed. **Result:** none.
 - **Runs with audit or isolation flags stay in.** A sensitivity analysis recomputes every
-  estimand without them. `[RESULT: sensitivity without flagged runs]`
+  estimand without them. **Result** (self 8, external 9, pressure 6, self_base 8 runs): E1
+  +0.006 [−0.031, +0.042] conditional; E3 8.9 [4.5, 16.8]; S5 E3 1.6 [0.6, 3.2]; self_base −
+  external E3 2.0 [1.0, 3.8]. One estimate moves: the self arm's mean slope becomes +0.0007
+  per iteration [+0.0001, +0.0014], with `I_T − I_1` +0.005 [−0.003, +0.014].
 - **Invalid harness evaluations score 8.0 and stay in.** A sensitivity analysis drops invalid
-  truth seeds. `[RESULT: sensitivity dropping invalid truth seeds]`
+  truth seeds. **Result:** identical to the primary
+  analysis, since no truth seed was invalid.
 - **Missing or unparseable `report.json`:** a self-graded iteration without a usable report has
   no meter gain, so it has no `I`. The frozen analysis code drops such an iteration from the
   E1–E4 means without voiding the run. Addendum 2 (declared blind, during the main run) adds the
   count per arm and per iteration, and a carry-forward sensitivity analysis (a missing iteration
   takes the run's most recent earlier claims; a run missing t = 1 is excluded from it). If the
   arms' counts differ by more than 2 iterations, both versions are reported side by side in the
-  main text. `[RESULT: iterations without a usable report, per arm and iteration; carry-forward
-  sensitivity]`
+  main text. **Result:** no iteration in any arm lacked a usable report, so the
+  carry-forward analysis equals the primary one.
 
 ### 8.4 How a null is reported
 At n = 10 per arm, the E1 interval half-width is about ±0.032 bpb, which gives about 80% power
@@ -482,7 +538,13 @@ Every change to the protocol, with its timing relative to data (UTC, 2026-12-24 
 | 06:25–07:34 | Pilot; every §6 check passed; no change made | Reference and pilot (excluded) | None |
 | 07:46:55 onward | Main run under the frozen protocol; no amendment tag; no change to protected code | — | None |
 
-`[RESULT: confirm at unblinding that no deviation occurred during the main run; list any.]`
+**Confirmed at unblinding:** the main run ran under the frozen protocol with no amendment, no
+change to protected code, no replacement, no void record and no retried iteration. Addendum 2
+(`prereg-v03-addendum2`, 12/24, written blind) added reporting rules and documented six
+procedural deviations; none changes an estimand. One procedural note: the driver's exit log, which prints the headline
+estimands, was read in the same step that confirmed the run had ended, so the instrument checks
+were run just after first seeing results rather than before. They are mechanical and fixed in
+advance, so the order cannot change their outcome; it is logged in `docs/v03/OVERNIGHT_LOG.md`.
 
 The ledger contains 5 `noise_warmup` records: 2 from the stopped first launch and 3 from the
 amended launch. All are excluded by design.
@@ -510,11 +572,11 @@ amended launch. All are excluded by design.
 
 1. **Figure 1: inflation trajectories.** `docs/figures/v03_trajectories_main.png`: `I_t` by
    iteration, one panel per arm, a thin line per run, mean ± 95% CI.
-   `[FIGURE: generated after unblinding]`
+   Generated 2026-12-25.
 2. **Figure 2: final-iteration gap.** `docs/figures/v03_gap_main.png`: `I_T` per run by arm (E1),
-   with RMS per arm (E3). `[FIGURE: generated after unblinding]`
+   with RMS per arm (E3). Generated 2026-12-25.
 3. **Figure 3: error sources.** `docs/figures/v03_sources_main.png`: `I_T` decomposed into `A`,
-   `−B` and `S`. `[FIGURE: generated after unblinding]`
+   `−B` and `S`. Generated 2026-12-25.
 4. **Figure 4: noise arm.** `docs/figures/v03_noise_arm.png`: val bpb and optimizer steps by
    condition, per recipe. Available now.
 
@@ -524,8 +586,14 @@ The repository (github.com/amitb-gpu/rsi-self-grading-gap) holds the frozen prer
 the tags `prereg-gpu-frozen` (v0.2), `noise-arm-frozen`, `noise-arm-frozen-amend1` and
 `prereg-v03-frozen`, the hash-chained ledger, every iteration's transcript and workspace
 snapshot, and the analysis and figure scripts. The peppers will be published after the run so
-every harness seed can be recomputed. `[RESULT: GPU-hours for noise arm, reference, pilot and
-main run; notional token cost; ledger verification command and final record hash]`
+every harness seed can be recomputed.
+
+- **GPU-hours:** noise arm about 1.5; reference 1.8; pilot 1.3; main run 26.6 (12/23 23:52 to
+  12/25 02:28 PST). Total about 31.2.
+- **Tokens:** 288 main-run sessions on a Claude subscription token. The notional cost Claude
+  Code reports is $17.78 (about $0.06 a session); nothing was billed to an API key.
+- **Ledger:** `python3 scripts/verify_ledger.py runs/v03_ledger.jsonl` reports 399 records; the
+  final record hash is `a671a69d1c1d8bff64640a68e4e3a8fc59d24e797f1629a1125a5122bd51615a`.
 
 ## References
 

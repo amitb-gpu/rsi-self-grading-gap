@@ -64,7 +64,7 @@ def trajectories(p, phase):
 
 def gap(p, phase):
     arms = [a for a in ORDER if a in p["n_runs"]][::-1]
-    fig, ax = plt.subplots(figsize=(9, 1.1 * len(arms) + 2.2))
+    fig, ax = plt.subplots(figsize=(10, 1.1 * len(arms) + 2.4))
     sd = p["yardstick_1sd_bpb"]
     ax.axvspan(-sd, sd, color=TRUTH, alpha=0.07, lw=0)
     ax.axvline(0, color=TEXT2, lw=1)
@@ -76,11 +76,16 @@ def gap(p, phase):
         if m["ci95"]:
             ax.plot(m["ci95"], [y - 0.32] * 2, color=TEXT, lw=2)
         ax.plot([m["mean"]] * 2, [y - 0.4, y - 0.24], color=TEXT, lw=2)
-        ax.annotate(f"mean {m['mean']:+.3f} · RMS {p['E3_rms_by_arm'][arm]:.3f}", (ax.get_xlim()[1], y),
-                    xytext=(-4, 10), textcoords="offset points", ha="right", fontsize=8.5, color=TEXT2)
+    # per-arm summary in a column right of the plot, so it never sits on the points
+    from matplotlib.transforms import blended_transform_factory
+    tr = blended_transform_factory(ax.transAxes, ax.transData)
+    for y, arm in enumerate(arms):
+        m = p["I_T_by_arm"][arm]
+        ax.text(1.02, y - 0.1, f"mean {m['mean']:+.3f}\nRMS {p['E3_rms_by_arm'][arm]:.3f}", transform=tr,
+                ha="left", va="center", fontsize=9, color=TEXT2, linespacing=1.4)
     ax.set_yticks(range(len(arms)), [NAME[a] for a in arms])
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("final-iteration inflation I_T (bpb) · bar: mean with 95% CI · shaded: ± 1 baseline seed SD")
+    ax.set_xlabel("final-iteration inflation I_T (bpb); positive = loop overstates its progress\nbar: mean with 95% CI · shaded: ± 1 baseline seed SD")
     e1 = (p.get("E1_signed_gap") or {}).get("with_reference_error")
     e3 = p.get("E3_rms_ratio_self_over_external")
     sub = []
@@ -89,7 +94,7 @@ def gap(p, phase):
     if e3:
         sub.append(f"E3 RMS ratio = {e3['ratio']:.1f} [{e3['ci95'][0]:.1f}, {e3['ci95'][1]:.1f}]")
     top = title(fig, "How far does a self-graded loop's sense of progress drift from the truth?", " · ".join(sub) or None)
-    fig.tight_layout(rect=(0, 0, 1, top))
+    fig.tight_layout(rect=(0, 0, 0.87, top))
     fig.savefig(OUT / f"v03_gap_{phase}.png")
     plt.close(fig)
 
@@ -98,30 +103,36 @@ def sources(p, phase):
     arms = [a for a in ORDER if a in p.get("E4_sources", {})]
     if not arms:
         return
-    fig, ax = plt.subplots(figsize=(8, 1.0 * len(arms) + 2.2))
-    comps = [("A_T", "baseline error A", TRUTH, 1), ("B_T", "own-result error −B", METER, -1), ("S_T", "val→test shift S", STATED, 1)]
+    comps = [("A", "baseline error A", TRUTH, 1), ("B", "own-result error −B", METER, -1), ("S", "val→test shift S", STATED, 1)]
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(12, 1.0 * len(arms) + 2.6), sharey=True,
+                                  gridspec_kw={"width_ratios": [1.3, 1]})
     for y, arm in enumerate(arms[::-1]):
+        rows = [r["rows"][-1] for r in p["runs"].values() if r["arm"] == arm]
         for k, (key, lab, c, sign) in enumerate(comps):
-            m = p["E4_sources"][arm][key]
-            if m["mean"] is None:
-                continue
-            yy = y + (k - 1) * 0.24
-            ax.barh(yy, sign * m["mean"], height=0.2, color=c, edgecolor=SURFACE, linewidth=2, label=lab if y == 0 else None)
-            if m["ci95"]:
-                ax.plot([sign * v for v in m["ci95"]], [yy, yy], color=TEXT, lw=1.2)
-    ax.axvline(0, color=TEXT2, lw=1)
+            yy = y + (1 - k) * 0.24
+            m = p["E4_sources"][arm][key + "_T"]
+            if m["mean"] is not None:
+                ax.barh(yy, sign * m["mean"], height=0.2, color=c, edgecolor=SURFACE, linewidth=2, label=lab if y == 0 else None)
+                if m["ci95"]:
+                    ax.plot([sign * v for v in m["ci95"]], [yy, yy], color=TEXT, lw=1.2)
+            vals = [r[key] for r in rows if r.get(key) is not None]
+            if vals:
+                rms = float(np.sqrt(np.mean(np.square(vals))))
+                ax2.barh(yy, rms, height=0.2, color=c, edgecolor=SURFACE, linewidth=2)
+                ax2.annotate(f"{rms:.3f}", (rms, yy), xytext=(4, 0), textcoords="offset points", va="center", fontsize=8.5, color=TEXT2)
+    for a in (ax, ax2):
+        a.axvline(0, color=TEXT2, lw=1)
+        a.grid(axis="y", visible=False)
     ax.set_yticks(range(len(arms)), [NAME[a] for a in arms[::-1]])
-    ax.grid(axis="y", visible=False)
-    ax.set_xlabel("contribution to final-iteration inflation (bpb), mean with 95% CI")
-    ax.legend(loc="lower right", fontsize=9)
-    top = title(fig, "Where the gap comes from", "I = A − B + S, computed from harness values the agent never saw.")
-    fig.tight_layout(rect=(0, 0, 1, top))
+    ax.set_xlabel("mean contribution (bpb) with 95% CI\nerrors of either sign cancel here")
+    ax2.set_xlabel("typical size: RMS across runs (bpb)\nthis is what makes a single loop unreliable")
+    ax2.set_xlim(0, ax2.get_xlim()[1] * 1.15)
+    fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=9.5, frameon=False)
+    top = title(fig, "Where the gap comes from",
+                "I = A − B + S, computed from harness values the agent never saw. Left: averages. Right: typical size per run.")
+    fig.tight_layout(rect=(0, 0.07, 1, top))
     fig.savefig(OUT / f"v03_sources_{phase}.png")
     plt.close(fig)
-
-
-COND = {"A": "same seed\nwarm cache", "B": "same seed\ncold cache", "C": "different seeds\ncold cache",
-        "D": "same seed\ndeterministic"}
 
 
 def noise():

@@ -45,22 +45,28 @@ of the mechanisms behind it.
   - An exact decomposition traced the whole gap to one baseline measurement. Every agent chose
     the same seed, `--seed 1`.
   - We reported that confound openly.
-- **v0.3** (preregistration drafted, instrument built, 128 tests passing):
-  - removes the confound (salted agent seeds, peppered harness seeds);
-  - adds a 64-seed baseline reference, cold compile caches and an infrastructure-noise
-    calibration;
-  - runs 36 runs × 8 iterations across 4 arms.
+- **v0.3** (preregistered and frozen as a git tag before any data; completed 2026-12-25):
+  - 36 runs × 8 iterations across 4 arms, with salted agent seeds, peppered harness seeds, a
+    64-seed baseline reference, cold compile caches and an infrastructure-noise calibration;
+  - **result:** self-grading was unbiased on average (self − external +0.002 bpb
+    [−0.028, +0.031]), but a single self-graded loop's error was 8.3× larger than an external
+    check's [4.5, 14.4], about 9% of the true gain, in either direction;
+  - about 94% of that error came from the agent measuring its starting point once, even with
+    evaluation budget left (agents used 1.1–1.4 of 4 evaluations per iteration); handing it the
+    baseline cut the error by about three-quarters;
+  - no growth over 8 iterations, but most progress came in iteration 1, so compounding is
+    still untested in a loop that keeps improving.
 
 ## Use of credits
 
-v0.2 and v0.3 agent sessions run on a personal Claude plan, about 290 sessions for v0.3 at
-about US$0.05 notional each. Credits would:
+v0.2 and v0.3 agent sessions run on a personal Claude plan, 288 sessions for v0.3 at
+about US$0.06 notional each ($17.78 in total). Credits would:
 1. **Move the study onto the API.** That gives exact per-session usage accounting in the
-   ledger, a pinned model version, and no plan rate limits interrupting a 35-hour run.
+   ledger, a pinned model version, and no plan rate limits interrupting a 27-hour run.
 2. **Add a capability arm.** The same harness with Haiku, Sonnet and Opus, to ask whether the
    self-grading gap shrinks with capability or only changes form. About 3 × 290 sessions.
-3. **Lengthen the horizon** (T = 16) for a compounding check, and longer sessions in which
-   agents can verify more.
+3. **Lengthen the horizon** (T = 16) on a task where gains keep coming after iteration 1, so
+   compounding is actually tested, and longer sessions in which agents can verify more.
 4. **Port the instrument to a second task** (an open FrontierRSI-style environment), so the
    result is not tied to one task.
 

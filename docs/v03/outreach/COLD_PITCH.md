@@ -5,7 +5,6 @@
 **For:** OpenAI's oversight/legibility team, and METR.
 
 **Before sending:**
-- Add one v0.3 result sentence once the main run is analysed.
 - Find the right contact through each organisation's public channels.
 - Personalize the first clause per recipient:
   - **OpenAI:** reference "Preserving human understanding" (Dec 2026).
@@ -32,9 +31,13 @@ seeds and a hash-chained ledger.
 **What we have so far.**
 - In v0.2, the self-graded loop overstated its gain by about 6–10%. We traced the gap entirely
   to a single shared baseline draw (every agent chose `--seed 1`) and published that confound.
-- v0.3 removes it, and adds an infrastructure-noise calibration. Same-seed runs on the same GPU
-  can differ by as much as seed noise once cache state and throughput are counted.
-- ⟦One v0.3 result sentence.⟧
+- v0.3 (36 runs, preregistered) removes that confound. The self-graded progress meter turned
+  out unbiased on average but about 8× noisier than an external check, almost entirely because
+  the agent measured its starting point once and never re-checked it, even with budget left.
+  Handing it the baseline removed about three-quarters of the error.
+- A harness-only calibration found that a warm compile cache alone can shift a compiled
+  recipe's score by 0.026 bpb under a wall-clock budget, which matters for anyone benchmarking
+  that way.
 
 **Ask.** The repo is public (github.com/amitb-gpu/rsi-self-grading-gap). I'd value 20 minutes
 of critique on the design, or a pointer to whoever on your team thinks about auditing
