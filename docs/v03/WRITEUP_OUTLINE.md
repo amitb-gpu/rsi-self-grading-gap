@@ -3,7 +3,7 @@
 **Working title:** *The self-grading gap: how far an automated AI-research loop's sense of
 progress drifts from sealed truth*
 
-**Status (2026-12-25):** superseded by the full draft, `paper/draft_v03.md`, with v0.3 results.
+**Status (2026-12-25):** superseded by the paper, `paper/draft_v03.md` (generated from `paper/zenodo/description_v03.md`; Zenodo preprint v1.0).
 This outline is kept as the record of the planned structure. Its placeholders were filled in
 the draft, not here.
 
@@ -41,7 +41,7 @@ intervals (E1, E2, E3, E4), noise-arm calibration, one-sentence implication for 
   *own account* of its progress can be trusted, how that error behaves over iterations, and
   where it comes from.
 - **Contributions.**
-  1. A cheap, preregistered, fully reproducible instrument: sealed test split, harness-owned
+  1. A cheap, preregistered, auditable instrument: sealed test split, harness-owned
      peppered seeds, a hash-chained ledger, and a mechanical audit of every tool call.
   2. Estimates of the self-grading gap and its growth across 8 iterations, against an
      externally graded control.

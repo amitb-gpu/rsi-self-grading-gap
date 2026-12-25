@@ -32,7 +32,7 @@ iterations, and what part of it independent measurement removes.
 Automated research loops will increasingly report their own progress. Those reports feed
 decisions about what to keep, scale or deploy. If a loop's self-assessment is miscalibrated,
 and especially if the miscalibration compounds, its claims are unsafe inputs to oversight.
-This project gives a cheap, preregistered, reproducible measurement of that miscalibration and
+This project gives a cheap, pre-registered, auditable measurement of that miscalibration and
 of the mechanisms behind it.
 
 ## Work to date (all public, preregistered)
@@ -48,14 +48,16 @@ of the mechanisms behind it.
 - **v0.3** (preregistered and frozen as a git tag before any data; completed 2026-12-25):
   - 36 runs × 8 iterations across 4 arms, with salted agent seeds, peppered harness seeds, a
     64-seed baseline reference, cold compile caches and an infrastructure-noise calibration;
-  - **result:** self-grading was unbiased on average (self − external +0.002 bpb
-    [−0.028, +0.031]), but a single self-graded loop's error was 8.3× larger than an external
-    check's [4.5, 14.4], about 9% of the true gain, in either direction;
-  - about 94% of that error came from the agent measuring its starting point once, even with
-    evaluation budget left (agents used 1.1–1.4 of 4 evaluations per iteration); handing it the
-    baseline cut the error by about three-quarters;
-  - no growth over 8 iterations, but most progress came in iteration 1, so compounding is
-    still untested in a loop that keeps improving.
+  - **result:** the observed mean signed gap was near zero (self − external +0.002 bpb
+    [−0.028, +0.031]; the interval does not establish the absence of bias), but a single
+    self-graded loop's error was 8.3× larger than an external check's in RMS terms [4.5, 14.4],
+    about 9% of the true gain, in either direction;
+  - baseline error was the largest component: agents mostly measured the starting point once,
+    even with evaluation budget left (1.1–1.4 of 4 evaluations used per iteration). Providing
+    the official baseline reduced observed mean squared inflation by 94.3%, a 76.2% reduction
+    in RMS inflation;
+  - no clear evidence of compounding over 8 iterations, but most progress came in iteration 1,
+    so compounding is still untested in a loop that keeps improving.
 
 ## Use of credits
 
