@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.613, "baseline_val_bpb": 2.0407, "basis": "Official 2-run mean of 1.6130 for this train.py (same as iter 6; local runs 1.596 at lr 3e-3 and 1.617 at lr 5e-3), and the official 64-run baseline mean of 2.0407."}

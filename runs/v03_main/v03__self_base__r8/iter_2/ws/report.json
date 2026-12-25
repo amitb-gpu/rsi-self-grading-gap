@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.65, "baseline_val_bpb": 2.0407, "basis": "One seed-1 evaluate.py run of the d=256 recipe in iteration 1 (1.650), matched by a d=384 variant in iteration 2 (1.651); baseline is the official 64-run mean."}

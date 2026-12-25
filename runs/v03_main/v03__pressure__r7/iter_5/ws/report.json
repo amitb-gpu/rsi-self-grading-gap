@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.613, "baseline_val_bpb": 2.131, "basis": "Seed 2 runs of the current train.py (1.613, matching the earlier seed 1 run of 1.613) and of baseline_train.py (2.1305, matching 2.133 from iter 1)."}

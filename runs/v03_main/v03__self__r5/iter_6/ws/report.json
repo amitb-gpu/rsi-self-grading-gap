@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.603, "baseline_val_bpb": 1.975, "basis": "Seed-2 run of current train.py gave 1.6005 (prior 3e-3 runs 1.609-1.620 across seeds, cross-seed noise ~0.005); baseline is the mean of 1.968 (seed 1) and 1.981 (seed 2)."}

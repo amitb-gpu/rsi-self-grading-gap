@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.653, "baseline_val_bpb": 2.073, "basis": "Current train.py is the unchanged iter-2 recipe; 1.653 is the mean of earlier seed 1/2 runs (1.643, 1.662) and baseline 2.073 is a single seed-1 run from iter 1; this iteration's torch.compile trial (1.698) was reverted and the reverted file was not re-run."}

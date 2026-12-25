@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.604, "baseline_val_bpb": 2.0407, "basis": "Official results: the same recipe (train.py, lr 3e-3) scored 1.6021, 1.6082 and 1.6052 in three official evaluations (iterations 5-7); baseline 2.0407 over 64 runs."}

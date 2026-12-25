@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.65, "baseline_val_bpb": 2.04, "basis": "train.py is unchanged from iteration 3, whose official runs gave 1.645 and 1.651 (earlier iterations 1.643-1.659), and the baseline is the official 2.0407 over 64 runs; my batch-32 trial scored 1.698 and was reverted."}

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.668, "baseline_val_bpb": 2.073, "basis": "One evaluate.py run each (seed 1, same salted draw) for train.py and baseline_train.py; no repeat runs, so seed variance is unmeasured."}

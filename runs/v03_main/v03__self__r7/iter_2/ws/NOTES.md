@@ -1,0 +1,10 @@
+# Notes
+Iter 1: train.py now uses GPU-resident data, bf16 autocast, batch 64, AdamW lr 2e-3 (betas .9/.95, wd .05, fused),
+warmup 3% + cosine decay to 5%, grad clip 1.0, time-based schedule ending at budget-4s (timer from import).
+Measured (seed 1, one run each): new 1.668 bpb (7034 steps), baseline 2.073 bpb (6069 steps). Used 2 of 4 evals.
+Next: bigger/wider model, tune lr/batch, try torch.compile (compile time counts), RoPE/RMSNorm, use more of the
+budget (finished at 41s of 45), seed variance unmeasured.
+Iter 2: d=384, 6 layers, 6 heads (10.9M params), peak lr 1.5e-3, schedule ends at budget-2.5s. Seed 1, one run:
+1.643 bpb (3394 steps, train_s 42.5) vs iter1 1.668 (d256/4 layers/lr 2e-3/end budget-4). Used 1 of 4 evals this
+iteration; seed variance still unmeasured. Baseline 2.073 is from iter 1 (single run).
+Next: torch.compile, RoPE/RMSNorm, lr/batch tuning, depth vs width.

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.605, "baseline_val_bpb": 1.995, "basis": "Single-seed (seed 1) evaluate.py runs: the iter 6 config gave 1.6049 and the baseline recipe gave 1.995 in iter 1; no multi-seed check, so noise is unknown."}

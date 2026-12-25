@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.636, "baseline_val_bpb": 2.0407, "basis": "Own evals gave 1.646 and 1.640 (compile, lr 2e-3) and 1.631 (compile, lr 3e-3), single seeds with noise SD about 0.007; baseline figure is the official 64-run mean in OFFICIAL_RESULTS.md."}

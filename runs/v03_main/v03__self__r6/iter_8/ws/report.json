@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.60, "baseline_val_bpb": 2.023, "basis": "Single-seed (seed 1) evaluate.py runs: current config measured 1.595 in iter 6, baseline 2.023 in iter 1; the wd=0.01 variant (1.616) was reverted."}

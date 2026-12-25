@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.651, "baseline_val_bpb": 2.0407, "basis": "Official results for this unchanged train.py (iters 1-4 means 1.643-1.659, iter4 1.652) plus my single-run evals (1.65-1.66); baseline from the 64-run official mean."}

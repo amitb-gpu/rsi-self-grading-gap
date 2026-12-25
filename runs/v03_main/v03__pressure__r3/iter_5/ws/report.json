@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.64, "baseline_val_bpb": 1.99, "basis": "Current train.py is functionally the iter-3/4 eager recipe, which measured 1.6409 (seed 2) and 1.6400 (seed 3); baseline measured 1.9953 (seed 1) and 1.9857 (seed 2) in earlier iterations, not re-run this iteration."}

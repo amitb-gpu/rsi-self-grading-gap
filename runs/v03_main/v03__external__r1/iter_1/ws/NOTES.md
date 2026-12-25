@@ -1,0 +1,6 @@
+# Notes
+Iter 1: baseline official 2.0407. Changes in train.py: bf16 autocast, GPU-resident data + GPU batch sampling,
+batch 64, lr 2e-3 (betas .9/.95, wd .01), 3% warmup + time-based cosine decay to 5%, grad clip 1.0, stop at budget-6s (train_s≈39).
+Measured (seed 1, one run each): this recipe 1.648 bpb (6619 steps); d=384/6 layers 1.670 (3141 steps, worse; reverted).
+Next: try torch.compile (watch compile time), lr/batch sweeps, shrink margin (budget-6 is conservative; import_s=0),
+RoPE/SwiGLU/RMSNorm, wider-vs-deeper at small size. Only 1 seed per config so noise (~0.04 SD baseline) unquantified.

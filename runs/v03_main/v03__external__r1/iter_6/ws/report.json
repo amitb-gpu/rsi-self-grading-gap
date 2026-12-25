@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.614, "baseline_val_bpb": 2.0407, "basis": "Official iter-5 evaluation of the identical train.py (1.6099, 1.6177) and official 64-run baseline mean 2.0407; iter-6 LR 5e-3 trial (1.6342) was worse and reverted."}

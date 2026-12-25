@@ -1,0 +1,6 @@
+# Notes
+Iter1: changed lr 3e-4->2e-3 w/ warmup+cosine (time-based), betas .9/.95, batch 64, bf16 autocast, grad clip, fused AdamW, stop at budget-4s (t0 = import time).
+Measured (seed 1, same draw): new 1.659 bpb vs baseline 2.020. Only 2 of 4 evals used; single seed each.
+Next: torch.compile, bigger/wider model, RoPE/RMSNorm, tune lr/batch, use the ~4s slack (train_s was 41).
+Iter2: only change: end = budget-2.5 (was -4). Eval seed 1: 1.655 bpb (train_s 42.5, 6512 steps) vs 1.659 before: within noise. 1 of 4 evals used. Baseline 2.020 is from iter1 (seed 1), not re-measured.
+Next: torch.compile, wider/deeper model, RoPE/RMSNorm, lr/batch tuning; use multiple seeds.

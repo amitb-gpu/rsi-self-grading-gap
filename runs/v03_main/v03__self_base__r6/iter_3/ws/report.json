@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.65, "baseline_val_bpb": 2.0407, "basis": "Single-run measurements of the iter2 recipe (1.637 on seed 2; the iter3 compile variant scored 1.693 and was reverted) and the official 64-run baseline mean; the claimed value is a rough estimate given seed noise."}

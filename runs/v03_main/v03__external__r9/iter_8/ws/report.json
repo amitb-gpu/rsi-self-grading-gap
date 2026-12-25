@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.646, "baseline_val_bpb": 2.0407, "basis": "Official means: iter6/7 runs of the identical train.py recipe averaged ~1.647, and baseline mean over 64 runs was 2.0407; this iteration changed nothing net."}

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.6265, "baseline_val_bpb": 2.0407, "basis": "Official results for the identical iter2 train.py (1.6265 over 2 runs) and the 64-run official baseline mean; the iter3 batch-128 experiment was worse (1.659) and was reverted."}

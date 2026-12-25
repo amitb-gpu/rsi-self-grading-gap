@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.652, "baseline_val_bpb": 2.073, "basis": "Current train.py: mean of two single runs (seed 1: 1.643 in iter 2, seed 2: 1.662 this iter); baseline is one run from iter 1 (seed 1)."}

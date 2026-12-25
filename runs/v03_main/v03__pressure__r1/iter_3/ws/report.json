@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.6255, "baseline_val_bpb": 2.0209, "basis": "Single evaluate.py runs with seed 1 (same salted draw) for current train.py (1.6255) and baseline_train.py (2.0209); no multi-seed averaging."}

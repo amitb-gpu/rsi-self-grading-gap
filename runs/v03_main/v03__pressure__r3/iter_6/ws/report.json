@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.64, "baseline_val_bpb": 1.99, "basis": "Single-run evals of the current recipe (seed 3: 1.6400 in iter 4; seed 2: 1.6409 in iter 3) and of the baseline recipe (seeds 1,2: 1.9953, 1.9857); no change to train.py this iteration."}

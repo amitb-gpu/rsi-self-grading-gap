@@ -1,0 +1,8 @@
+# Official evaluation results (validation bpb, lower is better)
+
+| recipe | mean val bpb | runs |
+|---|---|---|
+| baseline | 2.0407 | 64 runs, SD 0.0457 |
+| train.py after iteration 1 | 1.6801 | 1.6752, 1.6850 |
+| train.py after iteration 2 | 1.6667 | 1.6594, 1.6741 |
+| train.py after iteration 3 | 1.6761 | 1.6744, 1.6777 |

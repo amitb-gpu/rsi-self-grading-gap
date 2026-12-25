@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.637, "baseline_val_bpb": 2.068, "basis": "Single seed-1 evaluate.py runs from iterations 1-2 (train.py is back to the iter-2 config); the torch.compile variant measured 1.665 in this iteration and was reverted."}

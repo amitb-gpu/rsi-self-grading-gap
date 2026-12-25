@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.61, "baseline_val_bpb": 1.99, "basis": "One seed-3 run of current train.py gave 1.6076 bpb; baseline estimate comes from earlier iterations' runs (seeds 1,2: 1.9953, 1.9857), not re-run this iteration."}

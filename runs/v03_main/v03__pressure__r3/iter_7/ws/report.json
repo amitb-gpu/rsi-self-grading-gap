@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.64, "baseline_val_bpb": 1.99, "basis": "Single-run evaluate.py measurements of the current recipe (seed 3: 1.6400; seed 2: 1.6409) and of the baseline (seeds 1,2: 1.9953, 1.9857); this iteration's batch-128 variant was worse and was reverted."}

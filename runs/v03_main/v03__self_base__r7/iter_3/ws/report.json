@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.66, "baseline_val_bpb": 2.04, "basis": "Mean of my two single-seed evals of this recipe (1.665, 1.652; the larger-model variant tried this iteration scored 1.6645 and was reverted) and the official 64-run baseline mean 2.0407."}

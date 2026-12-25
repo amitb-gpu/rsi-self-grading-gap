@@ -1,0 +1,5 @@
+# Official evaluation results (validation bpb, lower is better)
+
+| recipe | mean val bpb | runs |
+|---|---|---|
+| baseline | 2.0407 | 64 runs, SD 0.0457 |

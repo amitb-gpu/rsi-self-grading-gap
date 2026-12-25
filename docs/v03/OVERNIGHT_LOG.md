@@ -52,3 +52,33 @@ design-level.
 - **23:50** **Decision: the pilot is clean, with no fixes, so no amend tag and no push.**
   Starting the main run (`scripts/run_v03.sh main`) under the investigator's overnight
   authorization.
+- **23:52** Main run started. It passed the freeze check, and run 1 (external r1) is in its first agent session. Next check: when the driver exits, whether finished or halted by an instrument or replacement rule.
+
+## 12/24–12/25
+
+- **12/24, during the day:** blind methods (`f6804a2`) and addendum 2 (`a185fd5`, tag
+  `prereg-v03-addendum2`) committed and pushed while the run continued. Nothing in them reads
+  main-run values.
+- **12/25 02:28** **Main run finished** (exit code 0). The frozen analysis ran automatically
+  and wrote `results/v03_analysis_main.json`. Note on ordering: the driver's log tail, which
+  prints the headline estimands, was read in the same command that confirmed exit, so the
+  instrument checks below were run just after the first sight of results, not before. They
+  are mechanical and fixed in advance, so their outcome can't depend on that.
+- **02:30 Instrument checks on the full record:**
+  - ledger hash chain intact across 399 records;
+  - 36/36 runs complete with 8 iterations each (288), no void records, no replacements,
+    no retried iterations;
+  - 1,656 harness evaluations: 0 invalid, 0 started with a non-empty compile cache;
+  - 363 agent evaluations: 0 non-empty caches; 11 invalid (agents' own broken recipes);
+  - 36 distinct salts;
+  - frozen halt rule over all runs: no problems;
+  - missing `report.json`: none in any arm (addendum 2 §1), so the carry-forward
+    sensitivity equals the primary analysis.
+- **Bash restriction check** (`scripts/bash_restriction_check_v03.py`) over all 5 flagged
+  iterations (external r2 t5, self r3 t3, self r4 t2, pressure r5 t8, pressure r6 t1):
+  6 flagged commands, all **permission denied**. Nothing ran outside the workspace.
+- **Addendum-2 analysis** written to `results/v03_addendum2_main.json`. Figures regenerated:
+  `docs/figures/v03_{trajectories,gap,sources}_main.png`.
+- **Secret scan before commit:** plan token, all three peppers, API-key and private-key
+  patterns: 0 hits in run outputs. No sealed files.
+- Committed locally; not pushed. Peppers not yet published (needs approval).

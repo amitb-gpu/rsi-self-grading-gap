@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.64, "baseline_val_bpb": 2.0407, "basis": "Single-seed evaluate.py runs of this recipe in earlier iterations (1.632-1.649, noise ~0.005; none this iteration, since I reverted to that recipe after two worse lr trials) and the official 64-run baseline mean of 2.0407."}

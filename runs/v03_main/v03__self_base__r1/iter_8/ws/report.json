@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.643, "baseline_val_bpb": 2.0407, "basis": "Mean of three 45s evaluate.py runs of the current recipe (1.632, 1.645, 1.652; noise ~0.005-0.01) and the official 64-run baseline mean in BASELINE_RESULTS.md."}

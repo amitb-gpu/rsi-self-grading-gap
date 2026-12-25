@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.658, "baseline_val_bpb": 2.0407, "basis": "One seed-1 evaluate.py run of the current train.py (batch 64, d384x6) gave 1.6580 in iter 2, and the official 64-run baseline mean is 2.0407; this iteration's batch-128 trial (1.7087) was reverted."}

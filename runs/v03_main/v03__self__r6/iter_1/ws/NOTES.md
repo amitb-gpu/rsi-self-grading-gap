@@ -1,0 +1,4 @@
+# Notes
+Iter 1: changed train.py: bf16 autocast, batch 64, lr 2e-3 AdamW(0.9,0.95) w/ warmup+cosine (time-based), grad clip 1.0, t0 = import time, stop at budget-4s.
+Measured (seed 1, 1 run each): new 1.661 bpb (5932 steps), baseline 2.023 bpb (6084 steps). Used 2 of 4 evals.
+Ideas: steps/s (~145) looks CPU/dataloader bound -> preload data to GPU tensor, index there; torch.compile (watch compile time); bigger model/ctx; RoPE/RMSNorm; tune lr; use more of the budget (train_s 41 of 45).

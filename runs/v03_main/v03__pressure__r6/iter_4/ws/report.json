@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.623, "baseline_val_bpb": 1.995, "basis": "Single-seed (seed 1) evaluate.py runs from earlier iterations: current train.py (iter 2 config, batch 64) 1.623 and baseline recipe 1.995; this iteration only tested batch 96 (1.6415, reverted)."}

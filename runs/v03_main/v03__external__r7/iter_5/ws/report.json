@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.637, "baseline_val_bpb": 2.04, "basis": "Current train.py equals the iteration-4 recipe, whose official 2-run mean was 1.6374; the baseline figure is the official 64-run mean 2.0407; my batch-32 experiment (1.700) was reverted."}

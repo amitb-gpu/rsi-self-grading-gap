@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.595, "baseline_val_bpb": 2.0407, "basis": "One seed-2 evaluate.py run of the current 4e-3 config in iter 5 (1.5946); baseline is the official 64-run mean."}

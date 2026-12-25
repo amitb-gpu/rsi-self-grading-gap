@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.644, "baseline_val_bpb": 2.0407, "basis": "Two evaluate.py runs of current train.py (1.6434, 1.6441) and the official 64-run baseline mean in BASELINE_RESULTS.md."}

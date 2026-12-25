@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.585, "baseline_val_bpb": 2.119, "basis": "Single-seed (seed 2) evals of current train.py (1.584; 1.586 at batch 64) and one baseline eval (2.119, seed 1) from iteration 1."}

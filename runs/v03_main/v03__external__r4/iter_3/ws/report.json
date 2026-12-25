@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.63, "baseline_val_bpb": 2.0407, "basis": "One local seed-1 eval of current train.py gave 1.6245 (prior recipe 1.6578 same seed; official mean of iter 2 was 1.6604), baseline from OFFICIAL_RESULTS.md 64-run mean; claim hedged for seed noise."}

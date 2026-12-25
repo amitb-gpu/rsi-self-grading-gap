@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.608, "baseline_val_bpb": 2.0407, "basis": "Official results: baseline 2.0407 over 64 runs; current train.py (unchanged since iter 6) scored 1.613 and 1.604 in two official evaluations; this iteration's lr-floor tweak (1.622, one run) was reverted."}

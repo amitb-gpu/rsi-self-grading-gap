@@ -1,0 +1,8 @@
+# Notes
+Iter 1: changed train.py: bf16 autocast, data on GPU, batch 64, AdamW lr 2e-3 betas(.9,.95) wd .05, 1s warmup + cosine to 5%, grad clip 1, timer from import, stop at budget-4s.
+Measured (1 run, seed 1): bpb 1.700, 5852 steps, train_s 41. Baseline official mean 2.0407 (sd 0.046). Used 1 of 4 evals.
+Iter 2: n_layer 4->6 (only change). Seed 1: bpb 1.656 (vs 1.700 iter1 same seed), 4428 steps. Used 1 eval this iter; single run, noise unknown.
+Next (after iter 2): try d=384, lr tuning, compile, RoPE/SwiGLU.
+Iter 3: train.py already had 6 layers; changed stop to budget-2.5s (was -4). Seed 1: bpb 1.654, 4522 steps, train_s 42.5 (iter2: 1.656). Used 1 eval. Gain within noise. Next: d=384, lr tuning, compile, RoPE/SwiGLU, multi-seed noise.
+Iter 4: peak lr 2e-3 -> 3e-3 (only change). Seed 1: bpb 1.6345 (vs 1.654 iter3), 4550 steps. Single run, noise unknown. Used 1 of 4 evals. Next: lr 4e-3, d=384, compile, RoPE/SwiGLU, multi-seed.
+Older next: tune lr/batch, use ~43s of budget, try torch.compile (cost of compile with empty cache), RoPE/SwiGLU, bigger model, multiple seeds to gauge noise.

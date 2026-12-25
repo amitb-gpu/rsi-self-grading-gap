@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.585, "baseline_val_bpb": 2.04, "basis": "Official results: the iter 6/7 config (identical to current train.py) scored 1.584 and 1.586; baseline official mean 2.0407; this iteration's batch-32 trial was worse (1.655) and reverted."}

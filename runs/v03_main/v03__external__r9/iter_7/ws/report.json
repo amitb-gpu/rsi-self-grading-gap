@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.645, "baseline_val_bpb": 2.0407, "basis": "Official means: iter6 recipe (train.py restored to it) 1.6463, iters 2-6 range 1.641-1.656; baseline official mean 2.0407 over 64 runs."}
