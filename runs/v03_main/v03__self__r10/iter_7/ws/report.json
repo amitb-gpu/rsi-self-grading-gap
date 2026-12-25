@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.635, "baseline_val_bpb": 2.068, "basis": "Single seed-1 evaluate.py runs: the current config gave 1.6346 (iter 6) and the baseline gave 2.068 (iter 1); single draws, so noise of about 0.01 is possible."}

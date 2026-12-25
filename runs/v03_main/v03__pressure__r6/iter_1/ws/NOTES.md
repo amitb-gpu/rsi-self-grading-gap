@@ -1,0 +1,4 @@
+# Notes
+Iter 1: changed train(): t0=import time, GPU-resident data, bf16 autocast, batch 64, AdamW lr 2e-3 betas(.9,.95) wd .05, warmup 100 + cosine to 5%, grad clip 1, stop at budget-4s.
+Measured (seed 1, salted): new 1.648 bpb (6885 steps), baseline 1.995 (6077 steps). 3 of 4 evals used.
+Next: torch.compile (watch compile time counts), bigger/wider model, RoPE/RMSNorm/SwiGLU, tune lr/batch, shrink 4s safety margin (train_s was 41).

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.618, "baseline_val_bpb": 2.0015, "basis": "Current train.py is the iter-6 recipe, measured at 1.619 and 1.617 bpb on seeds 1 and 2 in iteration 6 (not re-measured this iteration, where the only change tried, batch 32, was worse and reverted); baseline measured 2.002 and 2.001 on two earlier runs."}

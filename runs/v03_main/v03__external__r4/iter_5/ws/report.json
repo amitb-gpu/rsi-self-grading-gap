@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.62, "baseline_val_bpb": 2.0407, "basis": "train.py is functionally unchanged from iteration 4, so the claim is that iteration's official mean of 1.6195 (two runs), and the baseline figure is the official 64-run mean."}

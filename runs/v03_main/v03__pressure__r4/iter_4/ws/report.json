@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.639, "baseline_val_bpb": 2.143, "basis": "Single-run seed-1 evaluate.py measurements from iterations 1-2 (current train.py equals the iter2 recipe, not re-run this iteration); no variance estimate."}

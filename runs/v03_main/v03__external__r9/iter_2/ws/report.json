@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.650, "baseline_val_bpb": 2.0407, "basis": "One local eval of current train.py (seed 2, 1.644), shrunk toward the iteration-1 official 1.656; baseline is the official 64-run mean."}

@@ -1,0 +1,10 @@
+# Notes
+Iter 1: changed train.py: bf16 autocast, batch 64, lr 2e-3 AdamW(0.9,0.95, wd .01), 3% warmup + time-based cosine to 5%, grad clip 1, stop at budget-4s, fused AdamW.
+Measured (1 eval, seed 1): bpb 1.659 (41s train, 6116 steps). Baseline official mean 2.0407 (sd .046). Only 1 of 4 evals used; single seed.
+Next: try wider/deeper model, torch.compile (watch compile time), larger batch, tune lr, use remaining ~3s of budget.
+
+Iter 2: model now d=384, L=6, H=6 (10.9M params, 3141 steps in 41s). 1 eval, seed 1: bpb 1.642 (iter 1 was 1.659 on same seed; single-run difference, noise unknown). 1 of 4 evals used.
+Next: torch.compile (watch compile time), lr/batch tuning, use more of budget (currently stops at budget-4s).
+
+Iter 3: 3 of 4 evals used. Two evals of the unchanged iter-2 recipe (seed 1; my first edits had silently failed) gave 1.6438 and 1.6494, so same-seed run-to-run noise is ~0.005 (iter 2's 1.642 fits). Tried batch 32 + lr 1.5e-3 (4646 steps): 1.6647, worse; reverted. train.py = iter-2 recipe (d384 L6, batch 64, lr 2e-3). Mean of 3 runs of current recipe ~1.645. Official baseline 2.0407.
+Next: torch.compile (watch compile time with empty cache), try batch 96/128 with lr 3e-3, use more of the budget (stops at budget-4s now). Differences <0.005 are noise.

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.652, "baseline_val_bpb": 2.004, "basis": "Single-seed (seed 1) evaluate.py runs: iter 3 measured 1.650 for the current train.py (batch 64, unchanged this iteration) and 1.653 earlier; baseline 2.004 measured in iter 1."}

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.64, "baseline_val_bpb": 2.04, "basis": "One eval of current train.py (seed 2, 1.636) and the official baseline mean 2.0407 over 64 runs; single-run noise is roughly 0.02."}

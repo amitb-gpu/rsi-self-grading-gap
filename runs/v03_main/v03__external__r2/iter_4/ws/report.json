@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.625, "baseline_val_bpb": 2.0407, "basis": "Mean of my seed-6 eval (1.616) and official iter-3 results (1.6231, 1.6341) for unchanged train.py; baseline from official 64-run mean."}

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.645, "baseline_val_bpb": 2.04, "basis": "Single-seed evals of this recipe (1.641 at seed 5 for the current train.py, 1.65-1.665 on earlier seeds, noise ~0.01) and the official 64-run baseline mean of 2.0407."}

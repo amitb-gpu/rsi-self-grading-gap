@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.584, "baseline_val_bpb": 2.04, "basis": "Official iter-6 result for the unchanged train.py (two runs, mean 1.5843) and the official baseline mean 2.0407 over 64 runs; my iter-7 test of lr 9e-3 (1.602) was worse and reverted."}

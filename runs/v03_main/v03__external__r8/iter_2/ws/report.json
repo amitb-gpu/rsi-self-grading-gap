@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.680, "baseline_val_bpb": 2.0407, "basis": "Official evaluation of the iteration-1 train.py (1.6752, 1.6850; mean 1.6801) and the official baseline mean of 2.0407; train.py is reverted to that config after a larger model measured 1.6833 on one run."}

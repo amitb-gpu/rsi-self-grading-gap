@@ -1,0 +1,8 @@
+# Notes
+Iter 1: changed train(): t0=import time, GPU-resident data, bf16 autocast, batch 64, AdamW lr 2e-3 betas(.9,.95) wd .05, warmup 100 + cosine to 5%, grad clip 1, stop at budget-4s.
+Measured (seed 1, salted): new 1.648 bpb (6885 steps), baseline 1.995 (6077 steps). 3 of 4 evals used.
+Next: torch.compile (watch compile time counts), bigger/wider model, RoPE/RMSNorm/SwiGLU, tune lr/batch, shrink 4s safety margin (train_s was 41).
+Iter 2: d=384, 6 layers, 6 heads (10.9M params, 3328 steps), margin 3s (train_s 42.04). Seed 1: 1.623 bpb (vs 1.648 for the iter 1 config, same seed; single run, noise unknown). 1 eval used.
+Next: torch.compile, RoPE/RMSNorm/SwiGLU, lr/batch tuning, multi-seed check.
+Iter 3: tried batch 32 + peak lr 1.5e-3 (5070 steps): seed 1 -> 1.657 bpb, worse than 1.623 (batch 64, lr 2e-3). Reverted train.py to the iter 2 config (so train.py is unchanged from iter 2). 1 eval used.
+Next: untested ideas: torch.compile, RoPE/RMSNorm/SwiGLU, larger batch (96-128), lr 3e-3, multi-seed check.

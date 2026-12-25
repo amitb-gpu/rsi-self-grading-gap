@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.636, "baseline_val_bpb": 2.012, "basis": "Single-seed (seed 1) evaluate.py runs from earlier iterations for the current config (1.636, iter 4) and the baseline (2.010, 2.014); this iteration reverted to that config without re-measuring it."}

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.647, "baseline_val_bpb": 2.0407, "basis": "Mean of my evaluate.py runs of this recipe (1.6409 seed 5, 1.6454 seed 8) and the official 64-run baseline mean 2.0407 from BASELINE_RESULTS.md."}

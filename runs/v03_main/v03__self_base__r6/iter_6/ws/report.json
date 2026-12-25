@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.64, "baseline_val_bpb": 2.04, "basis": "One seed-2 evaluate.py run of the current (iter2) recipe gave 1.637 (single run, seed noise unknown, baseline sd 0.046); baseline is the official 64-run mean 2.0407."}

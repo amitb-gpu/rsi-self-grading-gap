@@ -1,0 +1,8 @@
+# Notes
+Iter 1: changed train.py: bf16 autocast, GPU-side batching, batch 64, lr 2e-3 AdamW(0.9,0.95) warmup+cosine (time-based), grad clip 1, timer from import, stop at budget-5s.
+Measured (1 run, seed 1): bpb 1.668, 6600 steps, train_s 40. Baseline official 2.0407.
+Iter 2: tried d=384/6 layers/6 heads: bpb 1.671 (seed 2, 3295 steps) - not better, reverted. Kept d=256/4 layers, changed train slack 5.0->3.5s: bpb 1.6515 (seed 3, 6833 steps, train_s 41.5). Official after iter1: 1.6593. Used 2 of 4 evals.
+Iter 3: train.py unchanged (my batch-32 edit was blocked and never applied). Used 1 eval: seed 4 -> 1.6545 (6828 steps). Official after iter2: 1.6431. Single-run noise ~0.01.
+Iter 4: tried batch 32 (7060 steps, seed 5): bpb 1.698, clearly worse; reverted to batch 64. train.py is unchanged from iter 3. Used 1 eval. Official after iter3: 1.6479.
+Next: try batch 128 (direction suggests larger batch may help), RoPE/RMSNorm, torch.compile (watch compile time), SwiGLU.
+Note: multi-command Bash calls need approval; use Edit/Write tools for file changes.

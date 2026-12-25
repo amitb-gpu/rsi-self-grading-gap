@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.61, "baseline_val_bpb": 2.04, "basis": "One eval of current train.py (seed 9, bpb 1.603) tempered by the official ~1.619 for batch 160; baseline from the official 64-run mean 2.0407."}

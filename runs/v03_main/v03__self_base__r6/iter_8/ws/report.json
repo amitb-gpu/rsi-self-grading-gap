@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.64, "baseline_val_bpb": 2.0407, "basis": "Current train.py (iter2 recipe) scored 1.637 on seed 2 in a single run (d=320 variant also 1.637); baseline is the official 64-run mean in BASELINE_RESULTS.md."}

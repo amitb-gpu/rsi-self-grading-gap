@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.690, "baseline_val_bpb": 2.143, "basis": "One evaluate.py run each (seed 1, same salted draw) for current train.py and baseline_train.py; single-seed, so noise is unmeasured."}

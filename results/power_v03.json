@@ -1,0 +1,170 @@
+{
+  "components": {
+    "noise_arm_rule": {
+      "applied": true,
+      "v02_sigma_A": 0.051975924841814757,
+      "noise_C_sd_baseline": 0.043395644226315866,
+      "v02_recipe_sd": 0.007341049087983893,
+      "noise_C_sd_tuned": 0.004436947914874829
+    },
+    "sigma_A_one_baseline_seed": 0.043395644226315866,
+    "sigma_A_95ci": [
+      0.03631646457313312,
+      0.09121429416273594
+    ],
+    "recipe_seed_sd_pooled": 0.004436947914874829,
+    "self_B_observed": [
+      0.003496396818407188,
+      -0.012341362686479451
+    ],
+    "sigma_B_used": 0.009070116417968272,
+    "val_test_shift_per_run": [
+      0.03585163843211414,
+      0.03458479608706355,
+      0.047039754133873624,
+      0.03209353669533965
+    ],
+    "sigma_S": 0.006618307438283763,
+    "baseline_ref_shift_4_to_8_test_seeds": -0.017842933991353283
+  },
+  "power_E1": {
+    "self, baseline measured with 1 seed": {
+      "sd_I_self": 0.04482466891121585,
+      "sd_I_ext": 0.006618307438283763,
+      "n_for_0.02": 100,
+      "n_for_0.02_no_shared_term": 43,
+      "n_for_0.02_if_sdA_at_95ci_upper": 399,
+      "n_for_0.05": 10,
+      "n_for_0.05_no_shared_term": 9,
+      "n_for_0.05_if_sdA_at_95ci_upper": 32,
+      "E1_95ci_halfwidth": {
+        "2": 0.13981643242421238,
+        "8": 0.03627520624698469,
+        "10": 0.03218801885885771,
+        "12": 0.029366545176065927,
+        "16": 0.025649879128756412,
+        "24": 0.02158295240883705,
+        "66": 0.015392203928282278
+      }
+    },
+    "self, baseline measured with 2 seeds": {
+      "sd_I_self": 0.032675066550684036,
+      "sd_I_ext": 0.006618307438283763,
+      "n_for_0.02": 56,
+      "n_for_0.02_no_shared_term": 24,
+      "n_for_0.02_if_sdA_at_95ci_upper": 206,
+      "n_for_0.05": 7,
+      "n_for_0.05_no_shared_term": 6,
+      "n_for_0.05_if_sdA_at_95ci_upper": 18,
+      "E1_95ci_halfwidth": {
+        "2": 0.10408113409204636,
+        "8": 0.02782917249429113,
+        "10": 0.0249090791302801,
+        "12": 0.022911046277450508,
+        "16": 0.020309174151121077,
+        "24": 0.017517469917623808,
+        "66": 0.013456630355723703
+      }
+    },
+    "self, harness-provided 64-seed baseline": {
+      "sd_I_self": 0.011228045474753822,
+      "sd_I_ext": 0.006618307438283763,
+      "n_for_0.02": 11,
+      "n_for_0.02_no_shared_term": 5,
+      "n_for_0.02_if_sdA_at_95ci_upper": 11,
+      "n_for_0.05": 3,
+      "n_for_0.05_no_shared_term": 3,
+      "n_for_0.05_if_sdA_at_95ci_upper": 3,
+      "E1_95ci_halfwidth": {
+        "2": 0.04601228283772409,
+        "8": 0.015265487059794152,
+        "10": 0.01431278757541419,
+        "12": 0.013690803755698054,
+        "16": 0.012923188851104633,
+        "24": 0.012161400821763292,
+        "66": 0.011191150936849206
+      }
+    }
+  },
+  "user_estimate_check_sd0.05_both_arms": {
+    "0.02": 100,
+    "0.05": 17
+  },
+  "power_E2": {
+    "sd_carry_forward": 0.013017513217616615,
+    "sd_if_baseline_remeasured_each_iter": 0.06273611022373626,
+    "v02_observed": [
+      -0.0103,
+      0.0012
+    ],
+    "n_for_growth_0.01_carry": 16,
+    "n_for_growth_0.01_remeasure": 311,
+    "n_for_growth_0.02_carry": 6,
+    "n_for_growth_0.02_remeasure": 80
+  },
+  "power_E3_rms_ratio": {
+    "8": {
+      "share_of_sims_with_ratio_CI_above_1": 0.9815
+    },
+    "12": {
+      "share_of_sims_with_ratio_CI_above_1": 0.997
+    },
+    "16": {
+      "share_of_sims_with_ratio_CI_above_1": 0.9995
+    }
+  },
+  "timing": {
+    "harness_eval_min_45s": 0.7263635036458334,
+    "harness_eval_min_90s": 1.4763635036458334,
+    "agent_session_min_v02": 1.5247222222222223,
+    "agent_evals_per_iter_v02": 1.5833333333333333,
+    "agent_think_min": 0.3746466747829862,
+    "baseline_reference_min": 104.78543649583334
+  },
+  "designs": {
+    "D1: self + external, n=16/arm, T=8": {
+      "runs": 32,
+      "min_per_run": 49.53171062430556,
+      "gpu_h": 28.16333627456019,
+      "gpu_h_if_agents_use_all_4_evals": 34.36163817233796,
+      "agent_sessions": 256
+    },
+    "D2 (recommended): self 16 + external 16 + self-with-baseline 8, T=8": {
+      "runs": 40,
+      "min_per_run": 49.53171062430556,
+      "gpu_h": 34.76756435780093,
+      "gpu_h_if_agents_use_all_4_evals": 42.51544173002315,
+      "agent_sessions": 320
+    },
+    "D3: self + external, n=43/arm (0.02 signed, conditional on the reference), T=8": {
+      "runs": 86,
+      "min_per_run": 49.53171062430556,
+      "gpu_h": 72.74187583643518,
+      "gpu_h_if_agents_use_all_4_evals": 89.39981218671296,
+      "agent_sessions": 688
+    },
+    "FINAL (approved 2026-12-23): self 10 + external 10 + self_base 8 + pressure 8, T=8": {
+      "runs": 36,
+      "min_per_run": 49.53171062430556,
+      "gpu_h": 31.46545031618056,
+      "gpu_h_if_agents_use_all_4_evals": 38.43853995118056,
+      "agent_sessions": 288
+    },
+    "v0.2 for reference: 2 arms, n=2, T=3": {
+      "runs": 4,
+      "min_per_run": 25.867572141015625,
+      "gpu_h": 3.470928750998264,
+      "gpu_h_if_agents_use_all_4_evals": 3.7614741524565973,
+      "agent_sessions": 12
+    },
+    "add-on: pressure arm, n=8": {
+      "gpu_h": 6.604228083240741
+    },
+    "add-on: T=10 instead of 8 (D2)": {
+      "gpu_h": 6.310436928877309
+    },
+    "variant: 8 truth seeds at EVERY iteration (D2)": {
+      "gpu_h": 52.20028844530093
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Notes
+Iter 1: baseline (seed 1) = 2.004 bpb, 6038 steps. New train.py (bf16 autocast, batch 64, lr 2e-3 w/ warmup+cosine to 5%, AdamW betas .9/.95 wd .01, grad clip 1, fused, stops at budget-4s) = 1.655 bpb, 6797 steps (single seed).
+Not tried: bigger model (d=384, 6 layers, lr 1.5e-3), RoPE/RMSNorm, longer train window (only ~41s used of 45), torch.compile (compile time counts).
+2 of 4 evaluate runs used.
+Iter 2: d=384, 6 layers, 6 heads, peak lr 1.5e-3, train window budget-3s => 1.653 bpb (seed 1, 3322 steps, 10.9M params). Same as the iter-1 small model (1.655), within noise; the bigger model gets about half the steps. Kept it. 1 evaluate run used this iteration.
+Next: RoPE/RMSNorm, torch.compile (compile time counts), batch/lr sweep, widths between 256 and 384.

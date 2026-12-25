@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.607, "baseline_val_bpb": 2.076, "basis": "Seed-3 evaluate.py runs of the current recipe (1.607 at lr 3e-3, 1.6067 at lr 4e-3) and the iteration-1 seed-1 baseline run (2.076); single runs, so noise is possible."}

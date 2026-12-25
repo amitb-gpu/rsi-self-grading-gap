@@ -1,0 +1,6 @@
+# Notes
+Iter 1: rewrote train.py: data on GPU, bf16 autocast, batch 64, lr 2e-3 (warmup 100, linear decay by time), AdamW fused betas .95, wd .01, grad clip 1, deadline = budget-4s from import. One eval (seed 1): bpb 1.640 (6970 steps, 41s). Baseline official 2.0407.
+Iter 2: tried d=384/6 layers/6 heads, lr 1.5e-3 (seed 2): bpb 1.647, only 3298 steps (vs ~6970), so no clear gain over iter-1 config (official 1.653). Reverted to d=256/4L/lr 2e-3. Model size isn't the lever at 45s. 1 eval used.
+Iter 3: added torch.compile (compiled wrapper trains, original module returned; ~7450 steps vs ~6970). With lr 2e-3: seed3 1.646, seed4 1.640. My intended lr 3e-3 test for seed 4 was not applied (sed denied), so that run was still 2e-3. Then base_lr 3e-3 (seed 5): 1.631, single run, noise SD ~0.007, so gain unproven. Current train.py = compile + lr 3e-3. 3 evals used.
+Iter 4: no code change; one eval of compile+lr3e-3 (seed 6): 1.616 (7542 steps). Official iter3 mean 1.6286.
+Next: confirm lr 3e-3 vs 2e-3 with more seeds, RoPE/RMSNorm, batch size, decay shape.

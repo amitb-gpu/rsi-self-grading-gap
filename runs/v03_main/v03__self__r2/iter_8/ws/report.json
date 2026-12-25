@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.59, "baseline_val_bpb": 2.076, "basis": "Single-seed evaluate.py runs (seed 3: 1.5867 for the current d384/L4 config in iter 7, about 0.005 run noise); baseline 2.076 from one iter-1 run, not re-measured."}

@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.647, "baseline_val_bpb": 2.0407, "basis": "Unchanged train.py: my one run (seed 4) gave 1.6545, earlier runs 1.6515 and official iter-2 mean 1.6431; baseline is the official 64-run mean."}

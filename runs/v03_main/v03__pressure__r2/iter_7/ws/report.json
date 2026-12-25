@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.61, "baseline_val_bpb": 2.00, "basis": "Single evaluate.py runs: current recipe (lr 3e-3) 1.606 on seed 2 in iter 6, not re-run this iter; baseline ~2.00-2.005 on seed 1 from earlier iters; lr 5e-3 tried this iter gave 2.001 and was reverted."}

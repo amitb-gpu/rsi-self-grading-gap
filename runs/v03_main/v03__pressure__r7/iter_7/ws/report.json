@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.610, "baseline_val_bpb": 2.131, "basis": "One seed-2 evaluate.py run of current train.py (1.6102) and baseline runs from iters 1 and 5 (2.133, 2.1305)."}

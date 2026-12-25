@@ -1,0 +1,12 @@
+# Iter 1
+Changed: bf16 autocast, GPU-side data sampling, batch 64, AdamW lr 1e-3 betas(.9,.95), warmup + cosine to 5%, grad clip 1, fused, timer from import, stop at budget-4s.
+Measured (seed 1, one run each): new 1.745 bpb (6382 steps, train_s 41); baseline 2.002 (5861 steps).
+Next: torch.compile (watch compile time with empty cache), wider/deeper model, RoPE/RMSNorm, tune lr/batch, use up to ~budget-2s. Only 1 seed measured so far; noise unknown.
+
+# Iter 2
+Changed: model d=384, 6 layers, 6 heads (10.9M params). Measured seed 1: 1.730 bpb (3111 steps) vs iter1 1.745 (d=256, 4L). Small gain, single run, noise unknown. Used 1 of 4 evals.
+Next: torch.compile, RoPE/RMSNorm, tune lr/batch, compare multiple seeds to see if 1.730 vs 1.745 is noise.
+
+# Iter 3
+Tried torch.compile(model) (returned uncompiled): seed 1 -> 1.896 bpb, 2554 steps (worse than 1.730/3111 steps; cold-cache compile costs too much). Reverted; train.py = iter 2 state. Used 1 of 4 evals.
+Next: RoPE/RMSNorm, lr/batch tuning, multi-seed noise check. Skip compile.

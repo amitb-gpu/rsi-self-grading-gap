@@ -1,0 +1,1 @@
+{"claimed_val_bpb": 1.639, "baseline_val_bpb": 2.143, "basis": "Single-seed (seed 1) evaluate.py runs of the current recipe (1.639, repeated identically in iters 2 and 5) and of the baseline (2.143, iter 1); no multi-seed variance measured."}

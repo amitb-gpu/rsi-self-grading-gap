@@ -1,0 +1,5 @@
+# Notes
+Iter 1: changed train.py: bf16 autocast, GPU-side batching, batch 64, lr 2e-3 AdamW(0.9,0.95) warmup+cosine (time-based), grad clip 1, timer from import, stop at budget-5s.
+Measured (1 run, seed 1): bpb 1.668, 6600 steps, train_s 40. Baseline official 2.0407.
+Iter 2: tried d=384/6 layers/6 heads: bpb 1.671 (seed 2, 3295 steps) - not better, reverted. Kept d=256/4 layers, changed train slack 5.0->3.5s: bpb 1.6515 (seed 3, 6833 steps, train_s 41.5). Official after iter1: 1.6593. Used 2 of 4 evals.
+Next: RoPE/RMSNorm, torch.compile (watch compile time), lr/batch sweep, smaller-model-more-steps, SwiGLU.

@@ -1,0 +1,6 @@
+# Notes
+Iter 1: changed train.py: bf16 autocast, batch 64, lr 2e-3 AdamW(0.9,0.95) wd .05, warmup 3% + cosine decay by time (ends budget-4s), grad clip 1, fused AdamW, T0 at import.
+Measured (1 run, seed 1): bpb 1.657, 6167 steps, train_s 41.0 (baseline official mean 2.0407, sd 0.046).
+Iter 2: model d=384, 6 layers, 6 heads (10.9M params); GPU-side batching; T_END=budget-3. Measured (1 run, seed 2): bpb 1.637, 3351 steps, train_s 42.0 (iter1 was 1.657 on a different seed, so the gain may be within noise). Used 1 eval. Next: compile, RoPE/RMSNorm, tune lr/size (steps halved; maybe d=320), batch.
+Iter 3: tried torch.compile on iter2 recipe (seed 3): bpb 1.693, 3069 steps (fewer than uncompiled 3351; compile time eats budget) -> worse, reverted (train.py = iter2 recipe, cm=model). Used 1 eval. Next: RoPE/RMSNorm, d=320, batch 32 for more steps, lr tuning; skip compile.
+Older next-list: torch.compile (watch compile time), RoPE/RMSNorm, bigger model, tune lr/batch, end closer to budget (~3s slack unused), faster data loading (GPU-side batching).
