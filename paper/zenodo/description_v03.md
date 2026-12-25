@@ -37,7 +37,7 @@ AI systems are starting to run their own research loops: they try a change, meas
 
 ## 1. Introduction
 
-Automated AI-research loops are being built, and verifying what such a loop claims is an open problem. OpenAI's December 2026 post "Preserving human understanding in the age of superintelligence" [6] treats human understanding and effective oversight of AI-assisted research as explicit research goals. It notes that, even at current levels of automation, maintaining human understanding of AI-assisted research does not happen by default.
+Automated AI-research loops are being built, and verifying what such a loop claims is an open problem. We call them recursive self-improvement (RSI) loops in a weak sense: the agent improves an AI training recipe rather than its own weights, but loops of this kind are the building blocks that recursive self-improvement would be made of. OpenAI's December 2026 post "Preserving human understanding in the age of superintelligence" [6] treats human understanding and effective oversight of AI-assisted research as explicit research goals. It notes that, even at current levels of automation, maintaining human understanding of AI-assisted research does not happen by default.
 
 Benchmarks measure whether agents *can* do AI-R&D work [8]. Few measure:
 - whether a loop's *own account* of its progress can be trusted;

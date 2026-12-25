@@ -7,8 +7,8 @@ progress, how far is its sense of progress from the truth?**
 > hours of continuous running on one GPU. **Small observed bias, large run-level error:** the
 > average self-grading error was near zero, but any single self-graded loop's account of its
 > progress was **about 8 times further off** than an independent scorekeeper's. Most of that
-> traced to the agent measuring its starting point once. Paper: *The Self-Grading Gap: Small
-> Observed Bias, Large Run-Level Error*, DOI
+> traced to the agent measuring its starting point once. Paper: *The Self-Grading Gap in
+> Recursive Self-Improvement Loops: Small Observed Bias, Large Run-Level Error*, DOI
 > [10.5281/zenodo.25637998](https://doi.org/10.5281/zenodo.25637998); text in
 > [`paper/draft_v03.md`](paper/draft_v03.md).
 
@@ -466,7 +466,7 @@ scripts/run_v03.sh main                                # resumable; runs the fro
 
 ## Citation
 
-Brahmbhatt, A. (2026). *The Self-Grading Gap: Small Observed Bias, Large Run-Level Error* (preprint v1.0, study protocol v0.3). Zenodo. https://doi.org/10.5281/zenodo.25637998
+Brahmbhatt, A. (2026). *The Self-Grading Gap in Recursive Self-Improvement Loops: Small Observed Bias, Large Run-Level Error* (preprint v1.0, study protocol v0.3). Zenodo. https://doi.org/10.5281/zenodo.25637998
 
 ## License
 

@@ -110,7 +110,7 @@ def main() -> None:
     printed = md_to_html(src)
     printed = re.sub(r"<!--FIG:(\w+)-->", fig, printed)
     printed = printed.replace("<!--TABLE1-->", '<div class="keep">').replace("<!--/TABLE1-->", "</div>")
-    page = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Self-Grading Gap</title><style>{CSS}</style></head><body>{printed}</body></html>'
+    page = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>The Self-Grading Gap in Recursive Self-Improvement Loops</title><style>{CSS}</style></head><body>{printed}</body></html>'
     html_path = OUT / "self_grading_gap_v03.html"
     html_path.write_text(page)
 

@@ -4,7 +4,10 @@ Copy each field below into the Zenodo form. Files to upload are in `paper/zenodo
 
 ## Title (Zenodo "Title" field: short)
 
-The Self-Grading Gap: Small Observed Bias, Large Run-Level Error
+The Self-Grading Gap in Recursive Self-Improvement Loops: Small Observed Bias, Large Run-Level Error
+
+(The agents improve a training recipe, not their own weights, so the title says "loops":
+the kind of automated AI-research loop recursive self-improvement would be built from.)
 
 "Honest on Average, Unreliable Alone" is kept only as the heading of the plain-language
 summary, where the text says that accuracy, not honesty or intent, was measured.
